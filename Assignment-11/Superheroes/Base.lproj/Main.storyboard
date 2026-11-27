@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NvC-01-ctl">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="NvS-cn-001">
+            <objects>
+                <navigationController id="NvC-01-ctl" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="NvB-01-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="LsV-02-ctl" kind="relationship" relationship="rootViewController" id="Rel-01-seg"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR1-01-res" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="0.0"/>
+        </scene>
+        <!--Heroes-->
+        <scene sceneID="LsS-cn-002">
+            <objects>
+                <viewController id="LsV-02-ctl" customClass="HeroesViewController" customModule="Superheroes" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="LsV-02-vew">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="76" estimatedRowHeight="76" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Tbl-02-tbv">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="HeroCell" rowHeight="76" id="Cel-02-hro" customClass="HeroCell" customModule="Superheroes" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="76"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Cel-02-hro" id="Cel-02-cnt">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="76"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crd-02-crd" userLabel="Card View">
+                                                    <rect key="frame" x="16" y="6" width="361" height="64"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Bdg-02-bdg" userLabel="Gender Badge">
+                                                            <rect key="frame" x="12" y="10" width="44" height="44"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Gnd-02-img" userLabel="Gender Image">
+                                                                    <rect key="frame" x="10" y="10" width="24" height="24"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="24" id="c02-gw-001"/>
+                                                                        <constraint firstAttribute="height" constant="24" id="c02-gh-002"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="44" id="c02-bw-003"/>
+                                                                <constraint firstAttribute="height" constant="44" id="c02-bh-004"/>
+                                                                <constraint firstItem="Gnd-02-img" firstAttribute="centerX" secondItem="Bdg-02-bdg" secondAttribute="centerX" id="c02-gx-005"/>
+                                                                <constraint firstItem="Gnd-02-img" firstAttribute="centerY" secondItem="Bdg-02-bdg" secondAttribute="centerY" id="c02-gy-006"/>
+                                                            </constraints>
+                                                        </view>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hero Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nam-02-lbl" userLabel="Name Label">
+                                                            <rect key="frame" x="70" y="20" width="253" height="24"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="24" id="c02-nh-007"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                            <color key="textColor" systemColor="labelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Chv-02-img" userLabel="Chevron">
+                                                            <rect key="frame" x="335" y="24" width="10" height="16"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="10" id="c02-cw-008"/>
+                                                                <constraint firstAttribute="height" constant="16" id="c02-ch-009"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                    <constraints>
+                                                        <constraint firstItem="Bdg-02-bdg" firstAttribute="leading" secondItem="Crd-02-crd" secondAttribute="leading" constant="12" id="c02-bl-010"/>
+                                                        <constraint firstItem="Bdg-02-bdg" firstAttribute="top" secondItem="Crd-02-crd" secondAttribute="top" constant="10" id="c02-bt-011"/>
+                                                        <constraint firstItem="Crd-02-crd" firstAttribute="bottom" secondItem="Bdg-02-bdg" secondAttribute="bottom" constant="10" id="c02-bb-012"/>
+                                                        <constraint firstItem="Nam-02-lbl" firstAttribute="leading" secondItem="Bdg-02-bdg" secondAttribute="trailing" constant="14" id="c02-nl-013"/>
+                                                        <constraint firstItem="Nam-02-lbl" firstAttribute="centerY" secondItem="Crd-02-crd" secondAttribute="centerY" id="c02-ny-014"/>
+                                                        <constraint firstItem="Chv-02-img" firstAttribute="leading" secondItem="Nam-02-lbl" secondAttribute="trailing" constant="12" id="c02-cl-015"/>
+                                                        <constraint firstItem="Crd-02-crd" firstAttribute="trailing" secondItem="Chv-02-img" secondAttribute="trailing" constant="16" id="c02-ct-016"/>
+                                                        <constraint firstItem="Chv-02-img" firstAttribute="centerY" secondItem="Crd-02-crd" secondAttribute="centerY" id="c02-cy-017"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="Crd-02-crd" firstAttribute="top" secondItem="Cel-02-cnt" secondAttribute="top" constant="6" id="c02-kt-018"/>
+                                                <constraint firstItem="Crd-02-crd" firstAttribute="leading" secondItem="Cel-02-cnt" secondAttribute="leading" constant="16" id="c02-kl-019"/>
+                                                <constraint firstItem="Cel-02-cnt" firstAttribute="trailing" secondItem="Crd-02-crd" secondAttribute="trailing" constant="16" id="c02-kr-020"/>
+                                                <constraint firstItem="Cel-02-cnt" firstAttribute="bottom" secondItem="Crd-02-crd" secondAttribute="bottom" constant="6" id="c02-kb-021"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="cardView" destination="Crd-02-crd" id="Out-02-001"/>
+                                            <outlet property="chevronImageView" destination="Chv-02-img" id="Out-02-002"/>
+                                            <outlet property="genderBadgeView" destination="Bdg-02-bdg" id="Out-02-003"/>
+                                            <outlet property="genderImageView" destination="Gnd-02-img" id="Out-02-004"/>
+                                            <outlet property="nameLabel" destination="Nam-02-lbl" id="Out-02-005"/>
+                                            <segue destination="DtV-03-ctl" kind="show" identifier="showHeroDetail" id="Shw-02-seg"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="Ind-02-act" userLabel="Loading Indicator">
+                                <rect key="frame" x="176" y="406" width="41" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="41" id="c02-iw-022"/>
+                                    <constraint firstAttribute="height" constant="40" id="c02-ih-023"/>
+                                </constraints>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="LsV-02-saf"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Tbl-02-tbv" firstAttribute="top" secondItem="LsV-02-vew" secondAttribute="top" id="c02-tt-024"/>
+                            <constraint firstItem="Tbl-02-tbv" firstAttribute="leading" secondItem="LsV-02-vew" secondAttribute="leading" id="c02-tl-025"/>
+                            <constraint firstItem="LsV-02-vew" firstAttribute="trailing" secondItem="Tbl-02-tbv" secondAttribute="trailing" id="c02-tr-026"/>
+                            <constraint firstItem="LsV-02-vew" firstAttribute="bottom" secondItem="Tbl-02-tbv" secondAttribute="bottom" id="c02-tb-027"/>
+                            <constraint firstItem="Ind-02-act" firstAttribute="centerX" secondItem="LsV-02-vew" secondAttribute="centerX" id="c02-ix-028"/>
+                            <constraint firstItem="Ind-02-act" firstAttribute="centerY" secondItem="LsV-02-vew" secondAttribute="centerY" id="c02-iy-029"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Heroes" id="NvI-02-itm"/>
+                    <connections>
+                        <outlet property="activityIndicator" destination="Ind-02-act" id="Out-02-006"/>
+                        <outlet property="tableView" destination="Tbl-02-tbv" id="Out-02-007"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR2-02-res" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="0.0"/>
+        </scene>
+        <!--Hero Detail-->
+        <scene sceneID="DtS-cn-003">
+            <objects>
+                <viewController storyboardIdentifier="HeroDetailViewController" id="DtV-03-ctl" customClass="HeroDetailViewController" customModule="Superheroes" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DtV-03-vew">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Scr-03-scr">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cnt-03-cnt" userLabel="Content View">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="547"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Stk-03-mai" userLabel="Main Stack">
+                                                <rect key="frame" x="20" y="16" width="353" height="499"/>
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hdr-03-hdr" userLabel="Header View">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="423"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Img-03-hro" userLabel="Hero Image">
+                                                                <rect key="frame" x="0.0" y="0.0" width="353" height="423"/>
+                                                            </imageView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hero Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nam-03-lbl" userLabel="Name Label">
+                                                                <rect key="frame" x="20" y="341" width="313" height="38"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="38" id="c03-nh-001"/>
+                                                                </constraints>
+                                                                <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="34"/>
+                                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Full name · Publisher" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sub-03-lbl" userLabel="Subtitle Label">
+                                                                <rect key="frame" x="20" y="383" width="313" height="20"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="20" id="c03-sh-002"/>
+                                                                </constraints>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                <color key="textColor" white="1" alpha="0.84999999999999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" secondItem="Hdr-03-hdr" secondAttribute="width" constant="70" id="c03-hr-003"/>
+                                                            <constraint firstItem="Img-03-hro" firstAttribute="top" secondItem="Hdr-03-hdr" secondAttribute="top" id="c03-it-004"/>
+                                                            <constraint firstItem="Img-03-hro" firstAttribute="leading" secondItem="Hdr-03-hdr" secondAttribute="leading" id="c03-il-005"/>
+                                                            <constraint firstItem="Hdr-03-hdr" firstAttribute="trailing" secondItem="Img-03-hro" secondAttribute="trailing" id="c03-ir-006"/>
+                                                            <constraint firstItem="Hdr-03-hdr" firstAttribute="bottom" secondItem="Img-03-hro" secondAttribute="bottom" id="c03-ib-007"/>
+                                                            <constraint firstItem="Nam-03-lbl" firstAttribute="leading" secondItem="Hdr-03-hdr" secondAttribute="leading" constant="20" id="c03-nl-008"/>
+                                                            <constraint firstItem="Hdr-03-hdr" firstAttribute="trailing" secondItem="Nam-03-lbl" secondAttribute="trailing" constant="20" id="c03-nr-009"/>
+                                                            <constraint firstItem="Sub-03-lbl" firstAttribute="leading" secondItem="Hdr-03-hdr" secondAttribute="leading" constant="20" id="c03-sl-010"/>
+                                                            <constraint firstItem="Hdr-03-hdr" firstAttribute="trailing" secondItem="Sub-03-lbl" secondAttribute="trailing" constant="20" id="c03-sr-011"/>
+                                                            <constraint firstItem="Sub-03-lbl" firstAttribute="top" secondItem="Nam-03-lbl" secondAttribute="bottom" constant="4" id="c03-st-012"/>
+                                                            <constraint firstItem="Hdr-03-hdr" firstAttribute="bottom" secondItem="Sub-03-lbl" secondAttribute="bottom" constant="20" id="c03-sb-013"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Seg-03-sel" userLabel="Section Control">
+                                                        <rect key="frame" x="0.0" y="443" width="353" height="36"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="36" id="c03-gh-014"/>
+                                                        </constraints>
+                                                        <segments>
+                                                            <segment title="Stats"/>
+                                                            <segment title="Appearance"/>
+                                                            <segment title="Bio"/>
+                                                        </segments>
+                                                        <connections>
+                                                            <action selector="sectionChanged:" destination="DtV-03-ctl" eventType="valueChanged" id="Act-03-001"/>
+                                                        </connections>
+                                                    </segmentedControl>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Stk-03-sec" userLabel="Section Stack">
+                                                        <rect key="frame" x="0.0" y="499" width="353" height="0.0"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" priority="250" id="c03-ph-015"/>
+                                                        </constraints>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="Stk-03-mai" firstAttribute="top" secondItem="Cnt-03-cnt" secondAttribute="top" constant="16" id="c03-mt-016"/>
+                                            <constraint firstItem="Stk-03-mai" firstAttribute="leading" secondItem="Cnt-03-cnt" secondAttribute="leading" constant="20" id="c03-ml-017"/>
+                                            <constraint firstItem="Cnt-03-cnt" firstAttribute="trailing" secondItem="Stk-03-mai" secondAttribute="trailing" constant="20" id="c03-mr-018"/>
+                                            <constraint firstItem="Cnt-03-cnt" firstAttribute="bottom" secondItem="Stk-03-mai" secondAttribute="bottom" constant="32" id="c03-mb-019"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Cnt-03-cnt" firstAttribute="top" secondItem="Scr-03-clg" secondAttribute="top" id="c03-ct-020"/>
+                                    <constraint firstItem="Cnt-03-cnt" firstAttribute="leading" secondItem="Scr-03-clg" secondAttribute="leading" id="c03-cl-021"/>
+                                    <constraint firstItem="Scr-03-clg" firstAttribute="trailing" secondItem="Cnt-03-cnt" secondAttribute="trailing" id="c03-cr-022"/>
+                                    <constraint firstItem="Scr-03-clg" firstAttribute="bottom" secondItem="Cnt-03-cnt" secondAttribute="bottom" id="c03-cb-023"/>
+                                    <constraint firstItem="Cnt-03-cnt" firstAttribute="width" secondItem="Scr-03-flg" secondAttribute="width" id="c03-cw-024"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Scr-03-clg"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Scr-03-flg"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DtV-03-saf"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Scr-03-scr" firstAttribute="top" secondItem="DtV-03-vew" secondAttribute="top" id="c03-vt-025"/>
+                            <constraint firstItem="Scr-03-scr" firstAttribute="leading" secondItem="DtV-03-vew" secondAttribute="leading" id="c03-vl-026"/>
+                            <constraint firstItem="DtV-03-vew" firstAttribute="trailing" secondItem="Scr-03-scr" secondAttribute="trailing" id="c03-vr-027"/>
+                            <constraint firstItem="DtV-03-vew" firstAttribute="bottom" secondItem="Scr-03-scr" secondAttribute="bottom" id="c03-vb-028"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="NvI-03-itm"/>
+                    <connections>
+                        <outlet property="headerView" destination="Hdr-03-hdr" id="Out-03-001"/>
+                        <outlet property="heroImageView" destination="Img-03-hro" id="Out-03-002"/>
+                        <outlet property="nameLabel" destination="Nam-03-lbl" id="Out-03-003"/>
+                        <outlet property="scrollView" destination="Scr-03-scr" id="Out-03-004"/>
+                        <outlet property="sectionStackView" destination="Stk-03-sec" id="Out-03-005"/>
+                        <outlet property="segmentedControl" destination="Seg-03-sel" id="Out-03-006"/>
+                        <outlet property="subtitleLabel" destination="Sub-03-lbl" id="Out-03-007"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR3-03-res" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
