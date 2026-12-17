@@ -15,8 +15,8 @@ enum LaunchFeed: Int, CaseIterable {
 
     var emptyTitle: String {
         switch self {
-        case .upcoming: return "Нет ближайших запусков"
-        case .past: return "Нет прошедших запусков"
+        case .upcoming: return L10n.text("feed.empty.upcoming")
+        case .past: return L10n.text("feed.empty.past")
         }
     }
 }
@@ -31,11 +31,11 @@ enum StatusFilter: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .all: return "Все"
-        case .go: return "Go"
-        case .notConfirmed: return "TBD"
-        case .success: return "Успех"
-        case .failure: return "Авария"
+        case .all: return L10n.text("filter.status.all")
+        case .go: return LaunchStatus.go.title
+        case .notConfirmed: return LaunchStatus.toBeDetermined.title
+        case .success: return LaunchStatus.success.title
+        case .failure: return LaunchStatus.failure.title
         }
     }
 

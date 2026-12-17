@@ -15,14 +15,14 @@ enum LaunchStatus: Int, Codable {
 
     var title: String {
         switch self {
-        case .go: return "Go"
-        case .toBeDetermined: return "TBD"
-        case .toBeConfirmed: return "TBC"
-        case .success: return "Успех"
-        case .failure: return "Авария"
-        case .partialFailure: return "Частично"
-        case .hold: return "Пауза"
-        case .inFlight: return "В полёте"
+        case .go: return L10n.text("status.go")
+        case .toBeDetermined: return L10n.text("status.tbd")
+        case .toBeConfirmed: return L10n.text("status.tbc")
+        case .success: return L10n.text("status.success")
+        case .failure: return L10n.text("status.failure")
+        case .partialFailure: return L10n.text("status.partial")
+        case .hold: return L10n.text("status.hold")
+        case .inFlight: return L10n.text("status.inFlight")
         }
     }
 

@@ -12,47 +12,50 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell opaque="NO" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="LaunchCell" rowHeight="112" id="cel-555-045" customClass="LaunchCell" customModule="Liftoff" customModuleProvider="target">
+        <tableViewCell opaque="NO" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="LaunchCell" rowHeight="112" id="cel-633-727" customClass="LaunchCell" customModule="Liftoff" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="393" height="112"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="cel-555-045" id="cnt-540-260">
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="cel-633-727" id="cnt-618-942">
                 <rect key="frame" x="0.0" y="0.0" width="393" height="112"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-539-341">
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-617-023">
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="photo" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-531-989">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="photo" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-609-671">
                                 <color key="tintColor" systemColor="tertiaryLabelColor"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="76" id="con-545-855"/>
-                                    <constraint firstAttribute="height" constant="76" id="con-546-774"/>
+                                    <constraint firstAttribute="width" constant="76" id="con-623-537"/>
+                                    <constraint firstAttribute="height" constant="76" id="con-624-456"/>
                                 </constraints>
                             </imageView>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stk-538-422">
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stk-616-104">
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Falcon 9 · Starlink 12-5" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-532-908">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Falcon 9 · Starlink 12-5" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-610-590">
                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
                                         <color key="textColor" systemColor="labelColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SpaceX · Канаверал, США" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-533-827">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SpaceX · Канаверал, США" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-611-509">
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                         <color key="textColor" systemColor="secondaryLabelColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-537-503">
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-615-185">
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" text="Go" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-534-746">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" text="Go" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-612-428">
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
                                                 <color key="textColor" systemColor="labelColor"/>
                                                 <nil key="highlightedColor"/>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="string" keyPath="l10nKey" value="status.go"/>
+                                                </userDefinedRuntimeAttributes>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="через 2 часа" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-535-665">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="через 2 часа" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-613-347">
                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" hidden="YES" text="🔔 1 ч" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-536-584">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" hidden="YES" text="🔔 1 ч" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-614-266">
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
                                                 <color key="textColor" systemColor="labelColor"/>
                                                 <nil key="highlightedColor"/>
@@ -64,35 +67,35 @@
                         </subviews>
                         <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="img-531-989" firstAttribute="top" secondItem="vew-539-341" secondAttribute="top" constant="12" id="con-547-693"/>
-                            <constraint firstItem="img-531-989" firstAttribute="leading" secondItem="vew-539-341" secondAttribute="leading" constant="12" id="con-548-612"/>
-                            <constraint firstItem="vew-539-341" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="img-531-989" secondAttribute="bottom" constant="12" id="con-549-531"/>
-                            <constraint firstItem="stk-538-422" firstAttribute="top" secondItem="vew-539-341" secondAttribute="top" constant="12" id="con-550-450"/>
-                            <constraint firstItem="stk-538-422" firstAttribute="leading" secondItem="img-531-989" secondAttribute="trailing" constant="12" id="con-551-369"/>
-                            <constraint firstItem="vew-539-341" firstAttribute="trailing" secondItem="stk-538-422" secondAttribute="trailing" constant="12" id="con-552-288"/>
-                            <constraint firstItem="vew-539-341" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="stk-538-422" secondAttribute="bottom" constant="12" id="con-553-207"/>
-                            <constraint firstItem="vew-539-341" firstAttribute="bottom" secondItem="stk-538-422" secondAttribute="bottom" constant="12" priority="250" id="con-554-126"/>
+                            <constraint firstItem="img-609-671" firstAttribute="top" secondItem="vew-617-023" secondAttribute="top" constant="12" id="con-625-375"/>
+                            <constraint firstItem="img-609-671" firstAttribute="leading" secondItem="vew-617-023" secondAttribute="leading" constant="12" id="con-626-294"/>
+                            <constraint firstItem="vew-617-023" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="img-609-671" secondAttribute="bottom" constant="12" id="con-627-213"/>
+                            <constraint firstItem="stk-616-104" firstAttribute="top" secondItem="vew-617-023" secondAttribute="top" constant="12" id="con-628-132"/>
+                            <constraint firstItem="stk-616-104" firstAttribute="leading" secondItem="img-609-671" secondAttribute="trailing" constant="12" id="con-629-051"/>
+                            <constraint firstItem="vew-617-023" firstAttribute="trailing" secondItem="stk-616-104" secondAttribute="trailing" constant="12" id="con-630-970"/>
+                            <constraint firstItem="vew-617-023" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="stk-616-104" secondAttribute="bottom" constant="12" id="con-631-889"/>
+                            <constraint firstItem="vew-617-023" firstAttribute="bottom" secondItem="stk-616-104" secondAttribute="bottom" constant="12" priority="250" id="con-632-808"/>
                         </constraints>
                     </view>
                 </subviews>
                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
-                    <constraint firstItem="vew-539-341" firstAttribute="top" secondItem="cnt-540-260" secondAttribute="top" constant="6" id="con-541-179"/>
-                    <constraint firstItem="cnt-540-260" firstAttribute="bottom" secondItem="vew-539-341" secondAttribute="bottom" constant="6" id="con-542-098"/>
-                    <constraint firstItem="vew-539-341" firstAttribute="leading" secondItem="cnt-540-260" secondAttribute="leading" constant="16" id="con-543-017"/>
-                    <constraint firstItem="cnt-540-260" firstAttribute="trailing" secondItem="vew-539-341" secondAttribute="trailing" constant="16" id="con-544-936"/>
+                    <constraint firstItem="vew-617-023" firstAttribute="top" secondItem="cnt-618-942" secondAttribute="top" constant="6" id="con-619-861"/>
+                    <constraint firstItem="cnt-618-942" firstAttribute="bottom" secondItem="vew-617-023" secondAttribute="bottom" constant="6" id="con-620-780"/>
+                    <constraint firstItem="vew-617-023" firstAttribute="leading" secondItem="cnt-618-942" secondAttribute="leading" constant="16" id="con-621-699"/>
+                    <constraint firstItem="cnt-618-942" firstAttribute="trailing" secondItem="vew-617-023" secondAttribute="trailing" constant="16" id="con-622-618"/>
                 </constraints>
             </tableViewCellContentView>
-            <viewLayoutGuide key="safeArea" id="gde-556-964"/>
+            <viewLayoutGuide key="safeArea" id="gde-634-646"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
-                <outlet property="cardView" destination="vew-539-341" id="out-557-883"/>
-                <outlet property="thumbnailImageView" destination="img-531-989" id="out-558-802"/>
-                <outlet property="titleLabel" destination="lbl-532-908" id="out-559-721"/>
-                <outlet property="subtitleLabel" destination="lbl-533-827" id="out-560-640"/>
-                <outlet property="statusLabel" destination="lbl-534-746" id="out-561-559"/>
-                <outlet property="scheduleLabel" destination="lbl-535-665" id="out-562-478"/>
-                <outlet property="badgeLabel" destination="lbl-536-584" id="out-563-397"/>
+                <outlet property="cardView" destination="vew-617-023" id="out-635-565"/>
+                <outlet property="thumbnailImageView" destination="img-609-671" id="out-636-484"/>
+                <outlet property="titleLabel" destination="lbl-610-590" id="out-637-403"/>
+                <outlet property="subtitleLabel" destination="lbl-611-509" id="out-638-322"/>
+                <outlet property="statusLabel" destination="lbl-612-428" id="out-639-241"/>
+                <outlet property="scheduleLabel" destination="lbl-613-347" id="out-640-160"/>
+                <outlet property="badgeLabel" destination="lbl-614-266" id="out-641-079"/>
             </connections>
             <point key="canvasLocation" x="0" y="0"/>
         </tableViewCell>

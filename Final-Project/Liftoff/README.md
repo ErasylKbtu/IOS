@@ -18,7 +18,13 @@
   - `lsp__id=` picks the agency: 121 SpaceX, 63 Roscosmos, 44 NASA, 147 Rocket Lab, 88 CASC.
   - `status__ids=` picks the status: 1 Go, 2/8 TBD/TBC, 3 Success, 4/7 Failure.
 
-The API allows **15 requests per hour**. The app deals with this limit in three ways:
+A second, optional API translates the English texts that come from Launch Library (mission goal, rocket description, launch timeline):
+
+- **[MyMemory Translation API](https://mymemory.translated.net/doc/spec.php)** · free, no key: `GET https://api.mymemory.translated.net/get?q=<text>&langpair=en|ru`
+- One query may hold at most 500 characters, so `TranslationService` cuts long texts at sentence ends and sends the pieces in parallel.
+- Without a key the service translates about 5 000 characters a day. Every translation is cached in `UserDefaults`, so a text is translated only once. When the limit is used up or the network fails, the app simply shows the original English text.
+
+Launch Library allows **15 requests per hour**. The app deals with this limit in three ways:
 
 1. `mode=detailed` already returns the rocket (with its specs and flight statistics), the mission, the first stage, the launch timeline, the pad and webcast links. The detail, rocket and mission screens make **no extra request**.
 2. `NetworkClient` keeps responses in an in-memory cache for 10 minutes.
@@ -29,12 +35,13 @@ The API allows **15 requests per hour**. The app deals with this limit in three 
 | # | Screen | What it does |
 |---|---|---|
 | 1 | **Launches** (`LaunchListViewController`) | `UITableView` of upcoming or past launches. Segmented control, pagination, pull-to-refresh, loading/empty/error states with **Retry** |
-| 2 | **Launch detail** (`LaunchDetailViewController`, push) | Photo, live countdown `DD HH MM SS`, rocket/orbit/launch window/pad, mission text, **Watch webcast**, ☆ favourite |
-| 2b | **Rocket** (`RocketViewController`, push from detail) | Rocket photo, launches / success rate / landings tiles, height, diameter, mass, payload to LEO/GTO, thrust, launch cost, first flight, reusability, description, **Wikipedia** link |
+| 2 | **Launch detail** (`LaunchDetailViewController`, push) | Photo, live countdown `DD HH MM SS`, rocket/orbit/launch window/pad, **About the rocket** button, mission card with a **Mission details** link, **Watch webcast**, ☆ favourite |
+| 2b | **Rocket** (`RocketViewController`, push from detail) | Rocket photo, launches / success rate / landings tiles, height, diameter, mass, payload to low Earth orbit (LEO) and geostationary transfer orbit (GTO), thrust, launch cost, first flight, reusability, description, **Wikipedia** link |
 | 2c | **Mission** (`MissionViewController`, push from detail) | Mission patch, mission type, orbit, customer, programme, full mission goal, first stage (booster serial, which flight it is, reused or new, landing site), launch timeline from T−38 min to orbit |
 | 3 | **Reminder** (`ReminderViewController`, modal) | `UISwitch`, offset (15 min / 1 h / 1 day), note `UITextField`. Sends the result **back to the detail screen through a custom delegate** |
 | 4 | **Filters** (`FilterViewController`, modal) | Search, agency menu, status. Sends the result **back through a closure** `onApply` |
 | 5 | **Favourites** (`FavoritesViewController`, tab) | Saved launches with a 🔔 badge, swipe to delete, stored in `UserDefaults` |
+| 6 | **Settings** (`SettingsViewController`, tab) | Interface language (Қазақша / Русский / English) and theme (system / light / dark). Both apply at once, no restart |
 | – | **Webcast** (`SFSafariViewController`, modal) | Opens the YouTube / X / NASA+ link from `vid_urls` inside the app |
 
 ## Screenshots
@@ -46,6 +53,18 @@ The API allows **15 requests per hour**. The app deals with this limit in three 
 | Rocket | Mission | Webcast | Reminder (modal) | Filters (modal) | Favourites |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ![Rocket](Screenshots/rocket.png) | ![Mission](Screenshots/mission.png) | ![Webcast](Screenshots/webcast.png) | ![Reminder](Screenshots/reminder.png) | ![Filters](Screenshots/filters.png) | ![Favourites](Screenshots/favorites.png) |
+
+| Settings | Dark theme | Kazakh | English |
+|:---:|:---:|:---:|:---:|
+| ![Settings](Screenshots/settings.png) | ![Dark](Screenshots/dark.png) | ![Kazakh](Screenshots/kazakh.png) | ![English](Screenshots/english.png) |
+
+## Languages and theme
+
+- **Three languages:** Kazakh, Russian (default) and English. All interface texts live in `ru.lproj`, `kk.lproj` and `en.lproj/Localizable.strings`.
+- The language is chosen **inside the app**, not taken from the iPhone settings. `L10n` reads strings from the `.lproj` bundle of the chosen language. Storyboard labels get their key through a *User Defined Runtime Attribute* (`l10nKey`), so the layout stays in the storyboard.
+- Changing the language rebuilds the screens from the storyboard, so every label is redrawn in the new language at once. Dates and numbers follow the chosen language too (`11 дек.`, `11 жел.`, `Dec 11`).
+- Plural forms: Russian has three (1 запуск, 2 запуска, 5 запусков), English two, Kazakh one.
+- **Dark theme:** every color is a system color (`systemBackground`, `secondarySystemBackground`, `label`…), so the app follows the iPhone theme. Settings can also force light or dark through `window.overrideUserInterfaceStyle`.
 
 ## Swift Package Manager
 
@@ -62,13 +81,14 @@ Kingfisher **8.13 and later** need Xcode 26 (`swift-tools-version: 6.2`). The pr
 ```
 Liftoff/
 ├── App/          AppDelegate (notifications delegate), SceneDelegate
-├── Models/       Launch, RocketInfo, MissionInfo, LaunchStatus, TimePrecision, Countdown, LaunchFilter, Reminder, SavedLaunch, ViewState
-├── Networking/   NetworkClient (URLSession + Codable), NetworkError, LaunchAPI, LaunchDTO (+Mapping), LaunchService
-├── Services/     FavoritesStore (UserDefaults), ReminderScheduler (UserNotifications)
-├── Controllers/  7 view controllers
+├── Models/       Launch, RocketInfo, MissionInfo, LaunchStatus, TimePrecision, Countdown, LaunchFilter, Reminder, SavedLaunch, AppTheme, ViewState
+├── Networking/   NetworkClient (URLSession + Codable), NetworkError, LaunchAPI, LaunchDTO (+Mapping), LaunchService, TranslationAPI
+├── Services/     FavoritesStore (UserDefaults), ReminderScheduler (UserNotifications), Localization (AppLanguage, L10n), TranslationService
+├── Controllers/  8 view controllers + MainTabBarController
 ├── Views/        LaunchCell (.swift + .xib), PaddingLabel
-├── Extensions/   Formatters, Kingfisher wrapper, styles, helpers
-└── Base.lproj/   Main.storyboard, LaunchScreen.storyboard
+├── Extensions/   Formatters, Kingfisher wrapper, styles, localization helpers, helpers
+├── Base.lproj/   Main.storyboard, LaunchScreen.storyboard
+└── ru/kk/en.lproj/  Localizable.strings
 ```
 
 - **Networking is separate from the view controllers.** A view controller only calls `LaunchProviding.fetchLaunches(...)` and gets `Result<LaunchPage, NetworkError>` on the main thread.

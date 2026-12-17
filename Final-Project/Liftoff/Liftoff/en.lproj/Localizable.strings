@@ -1,0 +1,216 @@
+/* Liftoff — English. */
+
+/* Tabs and common */
+"tab.launches" = "Launches";
+"tab.favorites" = "Favorites";
+"tab.settings" = "Settings";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.reset" = "Reset";
+"common.ok" = "OK";
+"common.yesReusable" = "Yes ♻︎";
+"common.no" = "No";
+
+/* Launch list */
+"feed.upcoming" = "Upcoming";
+"feed.past" = "Past";
+"feed.empty.upcoming" = "No upcoming launches";
+"feed.empty.past" = "No past launches";
+"list.loading" = "Loading launches…";
+"list.error.title" = "Couldn't load";
+"list.retry" = "Try again";
+"list.refresh" = "Refresh";
+"list.resetFilters" = "Reset filters";
+"list.empty.filtered" = "Nothing matches these filters.";
+"list.empty.later" = "Check back later.";
+"list.loadMoreFailed" = "Couldn't load more";
+"list.count.one" = "%@ launch";
+"list.count.few" = "%@ launches";
+"list.count.many" = "%@ launches";
+"list.next" = " · next %@";
+"list.backupServer" = "⚠︎ API limit: showing data from the backup server";
+"list.filters" = "Filters";
+"list.filtersCount" = "Filters (%@)";
+
+/* Launch detail */
+"detail.countdown" = "T-MINUS";
+"detail.unit.days" = "days";
+"detail.unit.hours" = "hrs";
+"detail.unit.minutes" = "min";
+"detail.unit.seconds" = "sec";
+"detail.timeTBD" = "LAUNCH TIME TO BE CONFIRMED";
+"detail.launched" = "LAUNCHED";
+"detail.countdownSpoken" = "Liftoff in %1$@ days %2$@ hours %3$@ minutes";
+"detail.weather" = "☀︎ %@%% chance of good weather";
+"detail.row.rocket" = "Rocket";
+"detail.row.orbit" = "Orbit";
+"detail.row.window" = "Launch window";
+"detail.row.pad" = "Pad";
+"detail.mission" = "About the mission";
+"detail.missionMore" = "Mission details";
+"detail.noMission" = "The mission description hasn't been published yet.";
+"detail.aboutRocket" = "About %@";
+"detail.watchLive" = "Watch LIVE";
+"detail.webcast" = "Webcast";
+"detail.webcastStarts" = "Starts %@";
+"detail.watchReplay" = "Watch replay";
+"detail.reminderSet" = "Reminder: %@";
+"detail.remind" = "Remind me";
+"detail.timeUnknown" = "Exact time not known yet";
+"detail.favoriteAdd" = "Add to favorites";
+"detail.favoriteRemove" = "Remove from favorites";
+"detail.chooseWebcast" = "Choose a webcast";
+"alert.denied.title" = "Notifications are off";
+"alert.denied.text" = "Allow notifications for Liftoff in the iPhone Settings app.";
+"alert.late.title" = "Too late";
+"alert.late.text" = "There's less time left before liftoff than you chose.";
+"alert.failed.title" = "Error";
+"alert.failed.text" = "Couldn't create the reminder.";
+
+/* Rocket */
+"rocket.tile.launches" = "Flights";
+"rocket.tile.success" = "Success";
+"rocket.tile.landings" = "Landings";
+"rocket.specs" = "Specifications";
+"rocket.spec.height" = "Height";
+"rocket.spec.diameter" = "Diameter";
+"rocket.spec.mass" = "Launch mass";
+"rocket.spec.leo" = "Payload to low orbit";
+"rocket.spec.gto" = "Payload to transfer orbit";
+"rocket.spec.thrust" = "Liftoff thrust";
+"rocket.spec.cost" = "Launch cost";
+"rocket.spec.maiden" = "First flight";
+"rocket.spec.reusable" = "Reusable";
+"rocket.orbitNote" = "Low Earth orbit is up to 2,000 km above Earth, where the ISS and Starlink fly. From a geostationary transfer orbit a satellite climbs on its own to geostationary orbit, 35,786 km up.";
+"rocket.about" = "About the rocket";
+"rocket.noDescription" = "The rocket description hasn't been published yet.";
+"rocket.unknownMaker" = "Manufacturer unknown";
+"rocket.wiki" = "Open in Wikipedia";
+"rocket.rate" = "%@%%";
+"rocket.landings" = "%1$@ of %2$@";
+"rocket.cost" = "$%@M";
+"unit.m" = "m";
+"unit.t" = "t";
+"unit.kg" = "kg";
+"unit.kN" = "kN";
+
+/* Mission */
+"mission.params" = "Details";
+"mission.row.customer" = "Customer";
+"mission.row.program" = "Program";
+"mission.goal" = "Mission goal";
+"mission.noGoal" = "The mission goal hasn't been published yet.";
+"mission.booster" = "First stage";
+"mission.row.booster" = "Booster";
+"mission.row.stageFlight" = "Stage flight";
+"mission.row.reused" = "Reused";
+"mission.row.landing" = "Landing";
+"mission.timeline" = "Launch timeline";
+"mission.typeUnknown" = "Not specified";
+"booster.flight" = "Flight #%@";
+"booster.new" = "New booster";
+"booster.landing.none" = "Not planned";
+"booster.landing.unknownPlace" = "Location unknown";
+"booster.landing.RTLS" = "%@ · on land";
+"booster.landing.ASDS" = "%@ · on a drone ship";
+"booster.landing.Ocean" = "%@ · in the ocean";
+"missionType.Communications" = "Communications";
+"missionType.Earth Science" = "Earth science";
+"missionType.Government/Top Secret" = "Government / classified";
+"missionType.Navigation" = "Navigation";
+"missionType.Resupply" = "Station resupply";
+"missionType.Human Exploration" = "Crewed flight";
+"missionType.Technology" = "Technology";
+"missionType.Test Flight" = "Test flight";
+"missionType.Planetary Science" = "Planetary science";
+"missionType.Astrophysics" = "Astrophysics";
+"missionType.Heliophysics" = "Heliophysics";
+"missionType.Robotic Exploration" = "Robotic exploration";
+"missionType.Dedicated Rideshare" = "Rideshare";
+"missionType.Tourism" = "Space tourism";
+"orbit.LEO" = "Low Earth orbit";
+"orbit.VLEO" = "Very low Earth orbit";
+"orbit.SSO" = "Sun-synchronous";
+"orbit.PO" = "Polar";
+"orbit.MEO" = "Medium Earth orbit";
+"orbit.GTO" = "Geostationary transfer";
+"orbit.GEO" = "Geostationary";
+"orbit.HEO" = "Highly elliptical";
+"orbit.TLI" = "Trans-lunar injection";
+"orbit.Sub" = "Suborbital";
+"orbit.ES-L1" = "Lagrange point L1";
+"orbit.ES-L2" = "Lagrange point L2";
+
+/* Filters */
+"filter.search" = "SEARCH";
+"filter.searchPlaceholder" = "Rocket or mission, e.g. Starlink";
+"filter.agency" = "AGENCY";
+"filter.status" = "STATUS";
+"filter.apply" = "Show launches";
+"filter.allAgencies" = "All agencies";
+"filter.agencyMenu" = "Agency";
+"filter.status.all" = "All";
+"status.go" = "Go";
+"status.tbd" = "TBD";
+"status.tbc" = "TBC";
+"status.success" = "Success";
+"status.failure" = "Failure";
+"status.partial" = "Partial";
+"status.hold" = "Hold";
+"status.inFlight" = "In flight";
+"agency.roscosmos" = "Roscosmos";
+"agency.casc" = "CASC (China)";
+"agency.unknown" = "Unknown agency";
+
+/* Reminder */
+"reminder.title" = "Reminder";
+"reminder.when" = "WHEN TO REMIND";
+"reminder.note" = "NOTE";
+"reminder.notePlaceholder" = "Note, e.g. invite friends";
+"reminder.launchDate" = "Liftoff: %@";
+"reminder.off" = "The reminder is off.";
+"reminder.willDelete" = "The reminder will be removed.";
+"reminder.preview" = "🔔 You'll be notified %@";
+"reminder.tooLate" = "That time has already passed — pick an option closer to liftoff.";
+"reminder.offset.15" = "15 min before";
+"reminder.offset.60" = "1 hour before";
+"reminder.offset.1440" = "1 day before";
+"reminder.short.15" = "15 min";
+"reminder.short.60" = "1 h";
+"reminder.short.1440" = "1 d";
+"reminder.notification" = "Liftoff %1$@ · %2$@";
+
+/* Favorites */
+"favorites.empty.title" = "No saved launches";
+"favorites.empty.text" = "Tap ☆ on a launch to follow it here.";
+"favorites.emptyPast.text" = "Saved launches that have already happened will appear here.";
+"favorites.delete" = "Delete";
+
+/* Settings */
+"settings.language" = "Language";
+"settings.theme" = "Appearance";
+"settings.theme.system" = "System";
+"settings.theme.light" = "Light";
+"settings.theme.dark" = "Dark";
+"settings.about" = "About";
+"settings.aboutText" = "Launch data comes from Launch Library 2 by The Space Devs. Mission and rocket descriptions arrive in English; in other languages the app translates them with MyMemory.";
+"settings.version" = "Version %@";
+
+/* Dates */
+"precision.week" = "Week of %@";
+"precision.half1" = "%@ · H1";
+"precision.half2" = "%@ · H2";
+"precision.year" = "%@";
+"precision.decade" = "%@s";
+
+/* Network errors */
+"error.invalidURL" = "Invalid request address.";
+"error.noConnection" = "No internet connection. Check your network and try again.";
+"error.timeout" = "The server is taking too long. Try again.";
+"error.cancelled" = "The request was cancelled.";
+"error.rateLimited" = "The API request limit is used up. Try again later.";
+"error.rateLimitedMinutes" = "The API request limit is used up. Try again in %@ min.";
+"error.server" = "Server error (code %@). Try again later.";
+"error.emptyResponse" = "The server returned an empty response.";
+"error.decoding" = "Couldn't read the server data.";
+"error.unknown" = "Something went wrong. Try again.";

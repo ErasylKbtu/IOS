@@ -54,7 +54,8 @@ final class ReminderScheduler {
     private func makeContent(reminder: Reminder, launch: Launch) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = "🚀 \(launch.title)"
-        let base = "Старт \(DateFormatter.launchDateTime.string(from: launch.net)) · \(launch.locationName)"
+        let base = L10n.format("reminder.notification",
+                               DateFormatter.launchDateTime.string(from: launch.net), launch.locationName)
         content.body = reminder.note.isEmpty ? base : "\(reminder.note)\n\(base)"
         content.sound = .default
         return content

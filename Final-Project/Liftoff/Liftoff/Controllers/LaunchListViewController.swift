@@ -41,6 +41,7 @@ final class LaunchListViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationItem.title = L10n.text("tab.launches")
         setupTableView()
         updateFilterButton()
         render()
@@ -160,7 +161,7 @@ final class LaunchListViewController: UIViewController {
                 // Список уже на экране — не прячем его, а показываем алерт и
                 // останавливаем подгрузку до следующего обновления.
                 self.hasMore = false
-                self.showAlert(title: "Не удалось загрузить ещё", message: error.userMessage)
+                self.showAlert(title: L10n.text("list.loadMoreFailed"), message: error.userMessage)
             }
         }
     }
@@ -189,7 +190,7 @@ final class LaunchListViewController: UIViewController {
             messageView.isHidden = true
             loadingView.isHidden = false
             activityIndicator.startAnimating()
-            summaryLabel.text = "Загружаем запуски…"
+            summaryLabel.text = L10n.text("list.loading")
         case .loaded:
             tableView.isHidden = false
             messageView.isHidden = true
@@ -199,13 +200,13 @@ final class LaunchListViewController: UIViewController {
         case .empty(let title):
             showMessage(systemImage: "magnifyingglass",
                         title: title,
-                        text: filter.isActive ? "По этим фильтрам ничего не нашлось." : "Загляните позже.",
-                        buttonTitle: filter.isActive ? "Сбросить фильтры" : "Обновить")
+                        text: L10n.text(filter.isActive ? "list.empty.filtered" : "list.empty.later"),
+                        buttonTitle: L10n.text(filter.isActive ? "list.resetFilters" : "list.refresh"))
         case .error(let message):
             showMessage(systemImage: "wifi.exclamationmark",
-                        title: "Не удалось загрузить",
+                        title: L10n.text("list.error.title"),
                         text: message,
-                        buttonTitle: "Повторить")
+                        buttonTitle: L10n.text("list.retry"))
         }
     }
 
@@ -223,12 +224,13 @@ final class LaunchListViewController: UIViewController {
 
     private func updateSummary() {
         guard state == .loaded else { return }
-        var text = totalCount.pluralized(one: "запуск", few: "запуска", many: "запусков")
+        var text = L10n.plural("list.count", count: totalCount)
         if feed == .upcoming, let next = launches.first(where: \.canShowCountdown) {
-            text += " · ближайший " + RelativeDateTimeFormatter.launch.localizedString(for: next.net, relativeTo: Date())
+            let relative = RelativeDateTimeFormatter.launch.localizedString(for: next.net, relativeTo: Date())
+            text += L10n.format("list.next", relative)
         }
         if isFromBackupServer {
-            text += "\n⚠︎ Лимит API: показаны данные запасного сервера"
+            text += "\n" + L10n.text("list.backupServer")
         }
         summaryLabel.text = text
     }
@@ -238,7 +240,9 @@ final class LaunchListViewController: UIViewController {
             ? "line.3.horizontal.decrease.circle.fill"
             : "line.3.horizontal.decrease.circle"
         filterBarButton.image = UIImage(systemName: name)
-        filterBarButton.accessibilityLabel = filter.isActive ? "Фильтры (\(filter.activeCount))" : "Фильтры"
+        filterBarButton.accessibilityLabel = filter.isActive
+            ? L10n.format("list.filtersCount", "\(filter.activeCount)")
+            : L10n.text("list.filters")
     }
 
     /// Раз в 30 секунд обновляем «через 2 часа» в видимых ячейках.

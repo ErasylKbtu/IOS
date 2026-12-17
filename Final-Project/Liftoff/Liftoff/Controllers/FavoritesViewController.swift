@@ -26,6 +26,7 @@ final class FavoritesViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationItem.title = L10n.text("tab.favorites")
         tableView.register(LaunchCell.nib, forCellReuseIdentifier: LaunchCell.reuseIdentifier)
         tableView.dataSource = self
         tableView.delegate = self
@@ -74,11 +75,11 @@ final class FavoritesViewController: UIViewController {
         tableView.isHidden = isEmpty
         switch feed {
         case .upcoming:
-            emptyTitleLabel.text = "Нет сохранённых запусков"
-            emptyTextLabel.text = "Нажмите ☆ на экране запуска, чтобы следить за ним здесь."
+            emptyTitleLabel.text = L10n.text("favorites.empty.title")
+            emptyTextLabel.text = L10n.text("favorites.empty.text")
         case .past:
-            emptyTitleLabel.text = "Нет прошедших запусков"
-            emptyTextLabel.text = "Здесь появятся сохранённые запуски, которые уже состоялись."
+            emptyTitleLabel.text = L10n.text("feed.empty.past")
+            emptyTextLabel.text = L10n.text("favorites.emptyPast.text")
         }
     }
 
@@ -121,7 +122,7 @@ extension FavoritesViewController: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView,
                    trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let deleteAction = UIContextualAction(style: .destructive, title: "Удалить") { [weak self] _, _, completion in
+        let deleteAction = UIContextualAction(style: .destructive, title: L10n.text("favorites.delete")) { [weak self] _, _, completion in
             self?.delete(at: indexPath)
             completion(true)
         }

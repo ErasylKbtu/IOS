@@ -36,6 +36,19 @@ extension UIButton {
         self.configuration = configuration
     }
 
+    /// Кнопка-ссылка внутри карточки: «Подробнее о миссии ›».
+    func applyLinkStyle(title: String) {
+        var configuration = UIButton.Configuration.plain()
+        configuration.title = title
+        configuration.image = UIImage(systemName: "chevron.right")
+        configuration.imagePlacement = .trailing
+        configuration.imagePadding = 4
+        configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(textStyle: .footnote)
+        configuration.contentInsets = .zero
+        self.configuration = configuration
+        contentHorizontalAlignment = .leading
+    }
+
     /// Второстепенная кнопка.
     func applyTintedStyle(title: String, systemImage: String? = nil) {
         var configuration = UIButton.Configuration.tinted()

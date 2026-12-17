@@ -50,7 +50,7 @@ final class RocketViewController: UIViewController {
         navigationItem.title = rocket.name
         headerImageView.setLaunchImage(rocket.imageURL)
         nameLabel.text = rocket.fullName
-        manufacturerLabel.text = rocket.manufacturer ?? "Производитель неизвестен"
+        manufacturerLabel.text = rocket.manufacturer ?? L10n.text("rocket.unknownMaker")
 
         launchesValueLabel.text = "\(rocket.totalLaunches)"
         successValueLabel.text = rocket.successRateText
@@ -66,11 +66,10 @@ final class RocketViewController: UIViewController {
         maidenFlightValueLabel.text = rocket.maidenFlightText
         reusableValueLabel.text = rocket.reusableText
 
-        let description = rocket.description ?? ""
-        descriptionLabel.text = description.isEmpty ? "Описание ракеты пока не опубликовано." : description
+        descriptionLabel.setTranslatedText(rocket.description, placeholderKey: "rocket.noDescription")
 
         wikiButton.isHidden = rocket.wikiURL == nil
-        wikiButton.applyTintedStyle(title: "Открыть в Википедии", systemImage: "book")
+        wikiButton.applyTintedStyle(title: L10n.text("rocket.wiki"), systemImage: "book")
     }
 
     // MARK: - Actions

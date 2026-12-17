@@ -6,13 +6,14 @@ enum StoryboardID {
     static let launchDetail = "LaunchDetailViewController"
     static let rocket = "RocketViewController"
     static let mission = "MissionViewController"
+    static let main = "Main"
     static let filterNavigation = "FilterNavigationController"
     static let reminderNavigation = "ReminderNavigationController"
 }
 
 extension UIViewController {
     private var mainStoryboard: UIStoryboard {
-        storyboard ?? UIStoryboard(name: "Main", bundle: nil)
+        storyboard ?? UIStoryboard(name: StoryboardID.main, bundle: nil)
     }
 
     /// Открывает экран деталей (push). Один метод для ленты и избранного — без дублирования.
@@ -58,14 +59,15 @@ extension UIViewController {
             presentWebPage(first.url)
             return
         }
-        let sheet = UIAlertController(title: "Выберите трансляцию", message: nil, preferredStyle: .actionSheet)
+        let sheet = UIAlertController(title: L10n.text("detail.chooseWebcast"), message: nil, preferredStyle: .actionSheet)
         for video in videos {
-            let title = (video.isOfficial ? "★ " : "") + (video.publisher ?? video.title)
+            let name = video.publisher ?? video.title
+            let title = (video.isOfficial ? "★ " : "") + (name.isEmpty ? L10n.text("detail.webcast") : name)
             sheet.addAction(UIAlertAction(title: title, style: .default) { [weak self] _ in
                 self?.presentWebPage(video.url)
             })
         }
-        sheet.addAction(UIAlertAction(title: "Отмена", style: .cancel))
+        sheet.addAction(UIAlertAction(title: L10n.text("common.cancel"), style: .cancel))
         sheet.popoverPresentationController?.sourceView = sourceView
         present(sheet, animated: true)
     }
@@ -79,26 +81,7 @@ extension UIViewController {
 
     func showAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: L10n.text("common.ok"), style: .default))
         present(alert, animated: true)
-    }
-}
-
-extension Int {
-    /// Русское склонение: 1 запуск, 2 запуска, 5 запусков.
-    func pluralized(one: String, few: String, many: String) -> String {
-        let lastTwo = self % 100
-        let last = self % 10
-        let word: String
-        if (11...14).contains(lastTwo) {
-            word = many
-        } else if last == 1 {
-            word = one
-        } else if (2...4).contains(last) {
-            word = few
-        } else {
-            word = many
-        }
-        return "\(self) \(word)"
     }
 }

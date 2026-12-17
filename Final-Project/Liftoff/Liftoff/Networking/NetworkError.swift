@@ -28,27 +28,27 @@ enum NetworkError: Error, Equatable {
     var userMessage: String {
         switch self {
         case .invalidURL:
-            return "Неверный адрес запроса."
+            return L10n.text("error.invalidURL")
         case .noConnection:
-            return "Нет подключения к интернету. Проверьте сеть и попробуйте ещё раз."
+            return L10n.text("error.noConnection")
         case .timeout:
-            return "Сервер долго не отвечает. Попробуйте ещё раз."
+            return L10n.text("error.timeout")
         case .cancelled:
-            return "Запрос отменён."
+            return L10n.text("error.cancelled")
         case .rateLimited(let retryAfter):
             guard let seconds = retryAfter else {
-                return "Лимит запросов к API исчерпан. Попробуйте позже."
+                return L10n.text("error.rateLimited")
             }
             let minutes = max(1, Int((Double(seconds) / 60).rounded(.up)))
-            return "Лимит запросов к API исчерпан. Попробуйте через \(minutes) мин."
+            return L10n.format("error.rateLimitedMinutes", "\(minutes)")
         case .server(let statusCode):
-            return "Ошибка сервера (код \(statusCode)). Попробуйте позже."
+            return L10n.format("error.server", "\(statusCode)")
         case .emptyResponse:
-            return "Сервер вернул пустой ответ."
+            return L10n.text("error.emptyResponse")
         case .decoding:
-            return "Не удалось прочитать данные сервера."
+            return L10n.text("error.decoding")
         case .unknown:
-            return "Что-то пошло не так. Попробуйте ещё раз."
+            return L10n.text("error.unknown")
         }
     }
 }

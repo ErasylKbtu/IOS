@@ -6,21 +6,14 @@ enum ReminderOffset: Int, Codable, CaseIterable {
     case oneHour = 60
     case oneDay = 1_440
 
+    /// «За 1 час». Ключ в Localizable.strings строится из raw value: `reminder.offset.60`.
     var title: String {
-        switch self {
-        case .fifteenMinutes: return "За 15 мин"
-        case .oneHour: return "За 1 час"
-        case .oneDay: return "За 1 день"
-        }
+        L10n.text("reminder.offset.\(rawValue)")
     }
 
-    /// Короткая подпись для бейджа в списке избранного.
+    /// Короткая подпись для бейджа в списке избранного: «1 ч».
     var shortTitle: String {
-        switch self {
-        case .fifteenMinutes: return "15 мин"
-        case .oneHour: return "1 ч"
-        case .oneDay: return "1 д"
-        }
+        L10n.text("reminder.short.\(rawValue)")
     }
 
     var timeInterval: TimeInterval {

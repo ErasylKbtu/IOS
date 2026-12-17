@@ -54,6 +54,9 @@ final class ReminderViewController: UIViewController {
     // MARK: - Setup
 
     private func setupContent() {
+        navigationItem.title = L10n.text("reminder.title")
+        navigationItem.leftBarButtonItem?.title = L10n.text("common.cancel")
+        saveBarButton.title = L10n.text("common.save")
         noteTextField.delegate = self
         for (index, offset) in ReminderOffset.allCases.enumerated() {
             offsetSegmentedControl.setTitle(offset.title, forSegmentAt: index)
@@ -61,7 +64,7 @@ final class ReminderViewController: UIViewController {
 
         guard let launch = launch else { return }
         launchTitleLabel.text = launch.title
-        launchDateLabel.text = "Старт: " + DateFormatter.launchFull.string(from: launch.net)
+        launchDateLabel.text = L10n.format("reminder.launchDate", DateFormatter.launchFull.string(from: launch.net))
 
         // Экран открывают, чтобы включить напоминание, поэтому переключатель включён сразу.
         reminderSwitch.isOn = true
@@ -102,9 +105,7 @@ final class ReminderViewController: UIViewController {
 
         guard isOn else {
             previewLabel.textColor = .secondaryLabel
-            previewLabel.text = currentReminder == nil
-                ? "Напоминание выключено."
-                : "Напоминание будет удалено."
+            previewLabel.text = L10n.text(currentReminder == nil ? "reminder.off" : "reminder.willDelete")
             saveBarButton.isEnabled = true
             return
         }
@@ -113,11 +114,11 @@ final class ReminderViewController: UIViewController {
         let fireDate = Reminder(offset: selectedOffset, note: "").fireDate(for: launch.net)
         if fireDate > Date() {
             previewLabel.textColor = .secondaryLabel
-            previewLabel.text = "🔔 Уведомление придёт " + DateFormatter.launchFull.string(from: fireDate)
+            previewLabel.text = L10n.format("reminder.preview", DateFormatter.launchFull.string(from: fireDate))
             saveBarButton.isEnabled = true
         } else {
             previewLabel.textColor = .systemRed
-            previewLabel.text = "Это время уже прошло — выберите вариант ближе к старту."
+            previewLabel.text = L10n.text("reminder.tooLate")
             saveBarButton.isEnabled = false
         }
     }

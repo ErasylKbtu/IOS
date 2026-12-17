@@ -30,24 +30,26 @@ struct RocketInfo: Codable, Hashable {
         guard totalLaunches > 0 else { return "—" }
         // Округляем до одного знака: 98,3 %.
         let rate = (Double(successfulLaunches) / Double(totalLaunches) * 1_000).rounded() / 10
-        return (NumberFormatter.rocket.string(from: NSNumber(value: rate)) ?? "\(Int(rate))") + " %"
+        return L10n.format("rocket.rate", Self.number(rate) ?? "\(Int(rate))")
     }
 
+    /// «639 из 644»
     var landingsText: String {
-        attemptedLandings > 0 ? "\(successfulLandings) из \(attemptedLandings)" : "—"
+        guard attemptedLandings > 0 else { return "—" }
+        return L10n.format("rocket.landings", "\(successfulLandings)", "\(attemptedLandings)")
     }
 
-    var lengthText: String { Self.format(lengthMeters, unit: "м") }
-    var diameterText: String { Self.format(diameterMeters, unit: "м") }
-    var launchMassText: String { Self.format(launchMassTons, unit: "т") }
-    var leoCapacityText: String { Self.format(leoCapacityKg, unit: "кг") }
-    var gtoCapacityText: String { Self.format(gtoCapacityKg, unit: "кг") }
-    var thrustText: String { Self.format(thrustKN, unit: "кН") }
+    var lengthText: String { Self.format(lengthMeters, unitKey: "unit.m") }
+    var diameterText: String { Self.format(diameterMeters, unitKey: "unit.m") }
+    var launchMassText: String { Self.format(launchMassTons, unitKey: "unit.t") }
+    var leoCapacityText: String { Self.format(leoCapacityKg, unitKey: "unit.kg") }
+    var gtoCapacityText: String { Self.format(gtoCapacityKg, unitKey: "unit.kg") }
+    var thrustText: String { Self.format(thrustKN, unitKey: "unit.kN") }
 
-    /// «$52 млн»
+    /// «$52 млн» / «$52M»
     var launchCostText: String {
-        guard let cost = launchCostUSD, cost > 0 else { return "—" }
-        return "$" + Self.format(cost / 1_000_000, unit: "млн")
+        guard let cost = launchCostUSD, cost > 0, let millions = Self.number(cost / 1_000_000) else { return "—" }
+        return L10n.format("rocket.cost", millions)
     }
 
     var maidenFlightText: String {
@@ -55,17 +57,21 @@ struct RocketInfo: Codable, Hashable {
     }
 
     var reusableText: String {
-        isReusable ? "Да ♻︎" : "Нет"
+        L10n.text(isReusable ? "common.yesReusable" : "common.no")
     }
 
     // MARK: - Helpers
 
     /// «22 800 кг», «3,65 м» или «—», если значения нет.
-    private static func format(_ value: Double?, unit: String) -> String {
-        guard let value = value, value > 0,
-              let number = NumberFormatter.rocket.string(from: NSNumber(value: value)) else {
+    private static func format(_ value: Double?, unitKey: String) -> String {
+        guard let value = value, value > 0, let number = number(value) else {
             return "—"
         }
-        return "\(number) \(unit)"
+        return "\(number) \(L10n.text(unitKey))"
+    }
+
+    /// Разделители чисел — по языку интерфейса: «22 800» и «3,65» или «22,800» и «3.65».
+    private static func number(_ value: Double) -> String? {
+        NumberFormatter.rocket.string(from: NSNumber(value: value))
     }
 }

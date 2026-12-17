@@ -83,7 +83,7 @@ final class LaunchDetailViewController: UIViewController {
         navigationItem.title = launch.missionName
         headerImageView.setLaunchImage(launch.imageURL ?? launch.thumbnailURL)
         titleLabel.text = launch.title
-        subtitleLabel.text = "\(launch.agencyName) · \(launch.padName), \(launch.locationName)"
+        subtitleLabel.text = "\(launch.agencyTitle) · \(launch.padName), \(launch.locationName)"
         statusLabel.applyStatusStyle(launch.status)
         liveLabel.isHidden = !launch.isWebcastLive
 
@@ -91,20 +91,20 @@ final class LaunchDetailViewController: UIViewController {
         orbitValueLabel.text = launch.mission?.orbitText ?? "—"
         windowValueLabel.text = launch.windowText
         padValueLabel.text = launch.padName
-        rocketButton.isEnabled = launch.rocket != nil
-        rocketButton.applyTintedStyle(title: "Ракета", systemImage: "flame")
-        missionButton.isEnabled = launch.mission != nil
-        missionButton.applyTintedStyle(title: "Миссия", systemImage: "scope")
+        rocketButton.isHidden = launch.rocket == nil
+        rocketButton.applyTintedStyle(title: L10n.format("detail.aboutRocket", launch.rocketFullName),
+                                      systemImage: "info.circle")
+        missionButton.isHidden = launch.mission == nil
+        missionButton.applyLinkStyle(title: L10n.text("detail.missionMore"))
 
         if let probability = launch.weatherProbability, probability >= 0 {
-            weatherLabel.text = "☀︎ Погода благоприятна на \(probability)%"
+            weatherLabel.text = L10n.format("detail.weather", "\(probability)")
             weatherLabel.isHidden = false
         } else {
             weatherLabel.isHidden = true
         }
 
-        let description = launch.mission?.description ?? ""
-        missionLabel.text = description.isEmpty ? "Описание миссии пока не опубликовано." : description
+        missionLabel.setTranslatedText(launch.mission?.description, placeholderKey: "detail.noMission")
         updateWatchButton(for: launch)
     }
 
@@ -117,7 +117,7 @@ final class LaunchDetailViewController: UIViewController {
             return
         }
         countdownStackView.isHidden = false
-        countdownCaptionLabel.text = "ДО СТАРТА"
+        countdownCaptionLabel.text = L10n.text("detail.countdown")
         countdownInfoLabel.text = DateFormatter.launchFull.string(from: launch.net)
         tick()
         countdownTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
@@ -136,8 +136,8 @@ final class LaunchDetailViewController: UIViewController {
         hoursLabel.text = countdown.hoursText
         minutesLabel.text = countdown.minutesText
         secondsLabel.text = countdown.secondsText
-        countdownStackView.accessibilityLabel =
-            "До старта \(countdown.days) дн \(countdown.hours) ч \(countdown.minutes) мин"
+        countdownStackView.accessibilityLabel = L10n.format("detail.countdownSpoken", "\(countdown.days)",
+                                                            "\(countdown.hours)", "\(countdown.minutes)")
     }
 
     /// Нет точного времени или старт уже прошёл — вместо таймера показываем дату.
@@ -145,10 +145,10 @@ final class LaunchDetailViewController: UIViewController {
         guard let launch = launch else { return }
         countdownStackView.isHidden = true
         if launch.isUpcoming {
-            countdownCaptionLabel.text = "ВРЕМЯ СТАРТА УТОЧНЯЕТСЯ"
+            countdownCaptionLabel.text = L10n.text("detail.timeTBD")
             countdownInfoLabel.text = launch.precision.describe(launch.net)
         } else {
-            countdownCaptionLabel.text = "СТАРТ СОСТОЯЛСЯ"
+            countdownCaptionLabel.text = L10n.text("detail.launched")
             countdownInfoLabel.text = DateFormatter.launchFull.string(from: launch.net)
         }
     }
@@ -162,15 +162,15 @@ final class LaunchDetailViewController: UIViewController {
         }
         watchButton.isHidden = false
         if launch.isWebcastLive {
-            watchButton.applyFilledStyle(title: "Смотреть LIVE", systemImage: "play.fill", color: .systemRed)
+            watchButton.applyFilledStyle(title: L10n.text("detail.watchLive"), systemImage: "play.fill", color: .systemRed)
         } else if launch.isUpcoming {
-            watchButton.applyFilledStyle(title: "Трансляция", systemImage: "play.fill")
+            watchButton.applyFilledStyle(title: L10n.text("detail.webcast"), systemImage: "play.fill")
             if let start = video.startTime, start > Date() {
-                watchButton.configuration?.subtitle = "Начнётся "
-                    + RelativeDateTimeFormatter.launch.localizedString(for: start, relativeTo: Date())
+                let relative = RelativeDateTimeFormatter.launch.localizedString(for: start, relativeTo: Date())
+                watchButton.configuration?.subtitle = L10n.format("detail.webcastStarts", relative)
             }
         } else {
-            watchButton.applyFilledStyle(title: "Смотреть запись", systemImage: "play.rectangle.fill")
+            watchButton.applyFilledStyle(title: L10n.text("detail.watchReplay"), systemImage: "play.rectangle.fill")
         }
     }
 
@@ -183,12 +183,12 @@ final class LaunchDetailViewController: UIViewController {
         reminderButton.isHidden = false
         reminderButton.isEnabled = launch.canShowCountdown
         if let reminder = favorites.item(for: launch.id)?.reminder {
-            reminderButton.applyTintedStyle(title: "Напоминание: \(reminder.offset.title.lowercased())",
-                                            systemImage: "bell.fill")
+            let offset = reminder.offset.title.lowercased(with: AppLanguage.current.locale)
+            reminderButton.applyTintedStyle(title: L10n.format("detail.reminderSet", offset), systemImage: "bell.fill")
         } else {
-            reminderButton.applyTintedStyle(title: "Напомнить о старте", systemImage: "bell")
+            reminderButton.applyTintedStyle(title: L10n.text("detail.remind"), systemImage: "bell")
             if !launch.canShowCountdown {
-                reminderButton.configuration?.subtitle = "Точное время ещё неизвестно"
+                reminderButton.configuration?.subtitle = L10n.text("detail.timeUnknown")
             }
         }
     }
@@ -197,7 +197,7 @@ final class LaunchDetailViewController: UIViewController {
         guard let launch = launch else { return }
         let isFavorite = favorites.contains(launch.id)
         favoriteBarButton.image = UIImage(systemName: isFavorite ? "star.fill" : "star")
-        favoriteBarButton.accessibilityLabel = isFavorite ? "Убрать из избранного" : "В избранное"
+        favoriteBarButton.accessibilityLabel = L10n.text(isFavorite ? "detail.favoriteRemove" : "detail.favoriteAdd")
     }
 
     // MARK: - Actions
@@ -268,13 +268,11 @@ extension LaunchDetailViewController: ReminderViewControllerDelegate {
                 self.updateFavoriteButton()
                 self.updateReminderButton()
             case .permissionDenied:
-                self.showAlert(title: "Уведомления выключены",
-                               message: "Разрешите уведомления для Liftoff в Настройках iPhone.")
+                self.showAlert(title: L10n.text("alert.denied.title"), message: L10n.text("alert.denied.text"))
             case .tooLate:
-                self.showAlert(title: "Слишком поздно",
-                               message: "До старта осталось меньше, чем выбранное время.")
+                self.showAlert(title: L10n.text("alert.late.title"), message: L10n.text("alert.late.text"))
             case .failed:
-                self.showAlert(title: "Ошибка", message: "Не удалось создать напоминание.")
+                self.showAlert(title: L10n.text("alert.failed.title"), message: L10n.text("alert.failed.text"))
             }
         }
     }

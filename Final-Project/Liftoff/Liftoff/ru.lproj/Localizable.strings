@@ -1,0 +1,216 @@
+/* Liftoff — Русский. */
+
+/* Tabs and common */
+"tab.launches" = "Запуски";
+"tab.favorites" = "Избранное";
+"tab.settings" = "Настройки";
+"common.cancel" = "Отмена";
+"common.save" = "Сохранить";
+"common.reset" = "Сбросить";
+"common.ok" = "OK";
+"common.yesReusable" = "Да ♻︎";
+"common.no" = "Нет";
+
+/* Launch list */
+"feed.upcoming" = "Предстоящие";
+"feed.past" = "Прошедшие";
+"feed.empty.upcoming" = "Нет ближайших запусков";
+"feed.empty.past" = "Нет прошедших запусков";
+"list.loading" = "Загружаем запуски…";
+"list.error.title" = "Не удалось загрузить";
+"list.retry" = "Повторить";
+"list.refresh" = "Обновить";
+"list.resetFilters" = "Сбросить фильтры";
+"list.empty.filtered" = "По этим фильтрам ничего не нашлось.";
+"list.empty.later" = "Загляните позже.";
+"list.loadMoreFailed" = "Не удалось загрузить ещё";
+"list.count.one" = "%@ запуск";
+"list.count.few" = "%@ запуска";
+"list.count.many" = "%@ запусков";
+"list.next" = " · ближайший %@";
+"list.backupServer" = "⚠︎ Лимит API: показаны данные запасного сервера";
+"list.filters" = "Фильтры";
+"list.filtersCount" = "Фильтры (%@)";
+
+/* Launch detail */
+"detail.countdown" = "ДО СТАРТА";
+"detail.unit.days" = "дн";
+"detail.unit.hours" = "ч";
+"detail.unit.minutes" = "мин";
+"detail.unit.seconds" = "сек";
+"detail.timeTBD" = "ВРЕМЯ СТАРТА УТОЧНЯЕТСЯ";
+"detail.launched" = "СТАРТ СОСТОЯЛСЯ";
+"detail.countdownSpoken" = "До старта %1$@ дн %2$@ ч %3$@ мин";
+"detail.weather" = "☀︎ Погода благоприятна на %@ %%";
+"detail.row.rocket" = "Ракета";
+"detail.row.orbit" = "Орбита";
+"detail.row.window" = "Окно старта";
+"detail.row.pad" = "Площадка";
+"detail.mission" = "О миссии";
+"detail.missionMore" = "Подробнее о миссии";
+"detail.noMission" = "Описание миссии пока не опубликовано.";
+"detail.aboutRocket" = "О ракете %@";
+"detail.watchLive" = "Смотреть LIVE";
+"detail.webcast" = "Трансляция";
+"detail.webcastStarts" = "Начнётся %@";
+"detail.watchReplay" = "Смотреть запись";
+"detail.reminderSet" = "Напоминание: %@";
+"detail.remind" = "Напомнить о старте";
+"detail.timeUnknown" = "Точное время ещё неизвестно";
+"detail.favoriteAdd" = "В избранное";
+"detail.favoriteRemove" = "Убрать из избранного";
+"detail.chooseWebcast" = "Выберите трансляцию";
+"alert.denied.title" = "Уведомления выключены";
+"alert.denied.text" = "Разрешите уведомления для Liftoff в Настройках iPhone.";
+"alert.late.title" = "Слишком поздно";
+"alert.late.text" = "До старта осталось меньше, чем выбранное время.";
+"alert.failed.title" = "Ошибка";
+"alert.failed.text" = "Не удалось создать напоминание.";
+
+/* Rocket */
+"rocket.tile.launches" = "Полётов";
+"rocket.tile.success" = "Успешных";
+"rocket.tile.landings" = "Посадок";
+"rocket.specs" = "Характеристики";
+"rocket.spec.height" = "Высота";
+"rocket.spec.diameter" = "Диаметр";
+"rocket.spec.mass" = "Стартовая масса";
+"rocket.spec.leo" = "Груз на низкую орбиту";
+"rocket.spec.gto" = "Груз на геопереходную орбиту";
+"rocket.spec.thrust" = "Тяга при старте";
+"rocket.spec.cost" = "Стоимость старта";
+"rocket.spec.maiden" = "Первый полёт";
+"rocket.spec.reusable" = "Многоразовая";
+"rocket.orbitNote" = "Низкая орбита — до 2 000 км над Землёй, там летают МКС и Starlink. С геопереходной орбиты спутник сам поднимается на геостационарную, 35 786 км.";
+"rocket.about" = "О ракете";
+"rocket.noDescription" = "Описание ракеты пока не опубликовано.";
+"rocket.unknownMaker" = "Производитель неизвестен";
+"rocket.wiki" = "Открыть в Википедии";
+"rocket.rate" = "%@ %%";
+"rocket.landings" = "%1$@ из %2$@";
+"rocket.cost" = "$%@ млн";
+"unit.m" = "м";
+"unit.t" = "т";
+"unit.kg" = "кг";
+"unit.kN" = "кН";
+
+/* Mission */
+"mission.params" = "Параметры";
+"mission.row.customer" = "Заказчик";
+"mission.row.program" = "Программа";
+"mission.goal" = "Цель миссии";
+"mission.noGoal" = "Цель миссии пока не опубликована.";
+"mission.booster" = "Первая ступень";
+"mission.row.booster" = "Бустер";
+"mission.row.stageFlight" = "Полёт ступени";
+"mission.row.reused" = "Повторно";
+"mission.row.landing" = "Посадка";
+"mission.timeline" = "Хронология старта";
+"mission.typeUnknown" = "Не указан";
+"booster.flight" = "%@-й полёт";
+"booster.new" = "Новая ступень";
+"booster.landing.none" = "Не планируется";
+"booster.landing.unknownPlace" = "Место не указано";
+"booster.landing.RTLS" = "%@ · на площадку";
+"booster.landing.ASDS" = "%@ · на баржу в океане";
+"booster.landing.Ocean" = "%@ · в океан";
+"missionType.Communications" = "Связь";
+"missionType.Earth Science" = "Наука о Земле";
+"missionType.Government/Top Secret" = "Государственная / секретная";
+"missionType.Navigation" = "Навигация";
+"missionType.Resupply" = "Снабжение станции";
+"missionType.Human Exploration" = "Пилотируемая";
+"missionType.Technology" = "Технологии";
+"missionType.Test Flight" = "Испытательный полёт";
+"missionType.Planetary Science" = "Изучение планет";
+"missionType.Astrophysics" = "Астрофизика";
+"missionType.Heliophysics" = "Изучение Солнца";
+"missionType.Robotic Exploration" = "Автоматическая исследовательская";
+"missionType.Dedicated Rideshare" = "Попутный запуск";
+"missionType.Tourism" = "Космический туризм";
+"orbit.LEO" = "Низкая околоземная";
+"orbit.VLEO" = "Очень низкая околоземная";
+"orbit.SSO" = "Солнечно-синхронная";
+"orbit.PO" = "Полярная";
+"orbit.MEO" = "Средняя околоземная";
+"orbit.GTO" = "Геопереходная";
+"orbit.GEO" = "Геостационарная";
+"orbit.HEO" = "Высокоэллиптическая";
+"orbit.TLI" = "Траектория к Луне";
+"orbit.Sub" = "Суборбитальная";
+"orbit.ES-L1" = "Точка Лагранжа L1";
+"orbit.ES-L2" = "Точка Лагранжа L2";
+
+/* Filters */
+"filter.search" = "ПОИСК";
+"filter.searchPlaceholder" = "Ракета или миссия, например Starlink";
+"filter.agency" = "АГЕНТСТВО";
+"filter.status" = "СТАТУС";
+"filter.apply" = "Показать запуски";
+"filter.allAgencies" = "Все агентства";
+"filter.agencyMenu" = "Агентство";
+"filter.status.all" = "Все";
+"status.go" = "Go";
+"status.tbd" = "TBD";
+"status.tbc" = "TBC";
+"status.success" = "Успех";
+"status.failure" = "Авария";
+"status.partial" = "Частично";
+"status.hold" = "Пауза";
+"status.inFlight" = "В полёте";
+"agency.roscosmos" = "Роскосмос";
+"agency.casc" = "CASC (Китай)";
+"agency.unknown" = "Неизвестное агентство";
+
+/* Reminder */
+"reminder.title" = "Напоминание";
+"reminder.when" = "КОГДА НАПОМНИТЬ";
+"reminder.note" = "ЗАМЕТКА";
+"reminder.notePlaceholder" = "Заметка, например: позвать друзей";
+"reminder.launchDate" = "Старт: %@";
+"reminder.off" = "Напоминание выключено.";
+"reminder.willDelete" = "Напоминание будет удалено.";
+"reminder.preview" = "🔔 Уведомление придёт %@";
+"reminder.tooLate" = "Это время уже прошло — выберите вариант ближе к старту.";
+"reminder.offset.15" = "За 15 мин";
+"reminder.offset.60" = "За 1 час";
+"reminder.offset.1440" = "За 1 день";
+"reminder.short.15" = "15 мин";
+"reminder.short.60" = "1 ч";
+"reminder.short.1440" = "1 д";
+"reminder.notification" = "Старт %1$@ · %2$@";
+
+/* Favorites */
+"favorites.empty.title" = "Нет сохранённых запусков";
+"favorites.empty.text" = "Нажмите ☆ на экране запуска, чтобы следить за ним здесь.";
+"favorites.emptyPast.text" = "Здесь появятся сохранённые запуски, которые уже состоялись.";
+"favorites.delete" = "Удалить";
+
+/* Settings */
+"settings.language" = "Язык";
+"settings.theme" = "Тема";
+"settings.theme.system" = "Системная";
+"settings.theme.light" = "Светлая";
+"settings.theme.dark" = "Тёмная";
+"settings.about" = "О приложении";
+"settings.aboutText" = "Данные о запусках — Launch Library 2 от The Space Devs. Описания миссий и ракет приходят на английском, приложение переводит их через MyMemory.";
+"settings.version" = "Версия %@";
+
+/* Dates */
+"precision.week" = "Неделя %@";
+"precision.half1" = "%@ · 1-е полугодие";
+"precision.half2" = "%@ · 2-е полугодие";
+"precision.year" = "%@ год";
+"precision.decade" = "%@-е";
+
+/* Network errors */
+"error.invalidURL" = "Неверный адрес запроса.";
+"error.noConnection" = "Нет подключения к интернету. Проверьте сеть и попробуйте ещё раз.";
+"error.timeout" = "Сервер долго не отвечает. Попробуйте ещё раз.";
+"error.cancelled" = "Запрос отменён.";
+"error.rateLimited" = "Лимит запросов к API исчерпан. Попробуйте позже.";
+"error.rateLimitedMinutes" = "Лимит запросов к API исчерпан. Попробуйте через %@ мин.";
+"error.server" = "Ошибка сервера (код %@). Попробуйте позже.";
+"error.emptyResponse" = "Сервер вернул пустой ответ.";
+"error.decoding" = "Не удалось прочитать данные сервера.";
+"error.unknown" = "Что-то пошло не так. Попробуйте ещё раз.";

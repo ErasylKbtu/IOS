@@ -1,22 +1,20 @@
 import Foundation
 
-// Форматтеры дорогие в создании, поэтому создаются один раз.
+// Форматтеры дорогие в создании, поэтому создаются один раз — отдельно для каждого языка
+// интерфейса. Формат берётся из шаблона, и каждый язык расставляет день, месяц и время по-своему:
+// «11 дек., 14:00», «Dec 11, 14:00», «11 жел. 14:00».
 
 extension DateFormatter {
-    /// «5 дек, 19:48»
-    static let launchDateTime: DateFormatter = makeFormatter("d MMM, HH:mm")
+    /// «5 дек., 19:48»
+    static var launchDateTime: DateFormatter { localized("dMMMHHmm") }
     /// «9 декабря»
-    static let launchDay: DateFormatter = makeFormatter("d MMMM")
+    static var launchDay: DateFormatter { localized("dMMMM") }
     /// «декабрь 2026»
-    static let launchMonth: DateFormatter = makeFormatter("LLLL yyyy")
-    /// «5 декабря 2026, 19:48»
-    static let launchFull: DateFormatter = makeFormatter("d MMMM yyyy, HH:mm")
-    /// «11 мая 2018». В UTC — как и `apiDay`, иначе в Америке дата съедет на день назад.
-    static let rocketDay: DateFormatter = {
-        let formatter = makeFormatter("d MMMM yyyy")
-        formatter.timeZone = TimeZone(identifier: "UTC")
-        return formatter
-    }()
+    static var launchMonth: DateFormatter { localized("LLLLyyyy") }
+    /// «5 декабря 2026 г., 19:48»
+    static var launchFull: DateFormatter { localized("dMMMMyyyyHHmm") }
+    /// «11 мая 2018 г.». В UTC — как и `apiDay`, иначе в Америке дата съедет на день назад.
+    static var rocketDay: DateFormatter { localized("dMMMMyyyy", timeZone: TimeZone(identifier: "UTC")) }
 
     /// Разбирает даты без времени из API: «2018-05-11».
     static let apiDay: DateFormatter = {
@@ -27,34 +25,56 @@ extension DateFormatter {
         return formatter
     }()
 
-    private static func makeFormatter(_ format: String) -> DateFormatter {
+    private static var cache: [String: DateFormatter] = [:]
+
+    private static func localized(_ template: String, timeZone: TimeZone? = nil) -> DateFormatter {
+        let language = AppLanguage.current
+        let key = "\(language.rawValue)|\(template)|\(timeZone?.identifier ?? "local")"
+        if let formatter = cache[key] {
+            return formatter
+        }
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
-        formatter.timeZone = .current
-        formatter.dateFormat = format
+        formatter.locale = language.locale
+        formatter.timeZone = timeZone ?? .current
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        cache[key] = formatter
         return formatter
     }
 }
 
 extension NumberFormatter {
-    /// «22 800», «3,65», «99,8» — русские разделители, до двух знаков после запятой.
-    static let rocket: NumberFormatter = {
+    private static var rocketCache: [AppLanguage: NumberFormatter] = [:]
+
+    /// «22 800», «3,65», «99,8» — разделители по языку, до двух знаков после запятой.
+    static var rocket: NumberFormatter {
+        let language = AppLanguage.current
+        if let formatter = rocketCache[language] {
+            return formatter
+        }
         let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = language.locale
         formatter.numberStyle = .decimal
         formatter.maximumFractionDigits = 2
+        rocketCache[language] = formatter
         return formatter
-    }()
+    }
 }
 
 extension RelativeDateTimeFormatter {
-    /// «через 2 часа», «5 минут назад»
-    static let launch: RelativeDateTimeFormatter = {
+    private static var launchCache: [AppLanguage: RelativeDateTimeFormatter] = [:]
+
+    /// «через 2 часа», «in 2 hours», «2 сағаттан кейін»
+    static var launch: RelativeDateTimeFormatter {
+        let language = AppLanguage.current
+        if let formatter = launchCache[language] {
+            return formatter
+        }
         let formatter = RelativeDateTimeFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = language.locale
         formatter.unitsStyle = .full
+        launchCache[language] = formatter
         return formatter
-    }()
+    }
 }
 
 extension Date {

@@ -9,6 +9,8 @@ struct Launch: Codable, Hashable {
     let rocketFullName: String
     /// `nil` в старых сохранённых избранных и если API не прислал конфигурацию.
     let rocket: RocketInfo?
+    /// `nil` в старых сохранённых избранных: тогда показываем `agencyName` как есть.
+    let agencyID: Int?
     let agencyName: String
     let padName: String
     let locationName: String
@@ -31,8 +33,13 @@ struct Launch: Codable, Hashable {
         "\(rocketName) · \(missionName)"
     }
 
+    /// Название агентства на языке интерфейса.
+    var agencyTitle: String {
+        Agency.displayName(id: agencyID, name: agencyName)
+    }
+
     var subtitle: String {
-        "\(agencyName) · \(locationName)"
+        "\(agencyTitle) · \(locationName)"
     }
 
     var isUpcoming: Bool {

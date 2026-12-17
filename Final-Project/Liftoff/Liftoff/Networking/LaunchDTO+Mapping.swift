@@ -18,9 +18,8 @@ extension LaunchDTO {
             rocketName: configuration?.name ?? nameParts.first ?? name,
             rocketFullName: configuration?.fullName ?? configuration?.name ?? nameParts.first ?? name,
             rocket: configuration?.toDomain(),
-            agencyName: provider.map {
-                Agency.displayName(id: $0.id, name: $0.name, abbreviation: $0.abbrev)
-            } ?? "Неизвестное агентство",
+            agencyID: provider?.id,
+            agencyName: provider.map { Agency.shortName(name: $0.name, abbreviation: $0.abbrev) } ?? "",
             padName: pad?.name ?? "—",
             locationName: pad?.location?.name ?? "—",
             net: netDate,
@@ -118,7 +117,7 @@ extension VideoDTO {
         guard let urlString = url, let videoURL = URL(string: urlString) else { return nil }
         let typeName = type?.name ?? ""
         return LaunchVideo(
-            title: title ?? publisher ?? "Трансляция",
+            title: title ?? publisher ?? "",
             url: videoURL,
             publisher: publisher,
             isOfficial: typeName.hasPrefix("Official"),

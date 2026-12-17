@@ -1,0 +1,216 @@
+/* Liftoff — Қазақша. */
+
+/* Tabs and common */
+"tab.launches" = "Ұшырылымдар";
+"tab.favorites" = "Таңдаулылар";
+"tab.settings" = "Баптаулар";
+"common.cancel" = "Бас тарту";
+"common.save" = "Сақтау";
+"common.reset" = "Тазарту";
+"common.ok" = "OK";
+"common.yesReusable" = "Иә ♻︎";
+"common.no" = "Жоқ";
+
+/* Launch list */
+"feed.upcoming" = "Алдағы";
+"feed.past" = "Өткен";
+"feed.empty.upcoming" = "Жақын арада ұшырылым жоқ";
+"feed.empty.past" = "Өткен ұшырылымдар жоқ";
+"list.loading" = "Ұшырылымдар жүктелуде…";
+"list.error.title" = "Жүктеу мүмкін болмады";
+"list.retry" = "Қайталау";
+"list.refresh" = "Жаңарту";
+"list.resetFilters" = "Сүзгілерді тазарту";
+"list.empty.filtered" = "Бұл сүзгілер бойынша ештеңе табылмады.";
+"list.empty.later" = "Кейінірек кіріп көріңіз.";
+"list.loadMoreFailed" = "Қосымша жүктеу мүмкін болмады";
+"list.count.one" = "%@ ұшырылым";
+"list.count.few" = "%@ ұшырылым";
+"list.count.many" = "%@ ұшырылым";
+"list.next" = " · ең жақыны %@";
+"list.backupServer" = "⚠︎ API шегі: қосалқы сервердің деректері көрсетілген";
+"list.filters" = "Сүзгілер";
+"list.filtersCount" = "Сүзгілер (%@)";
+
+/* Launch detail */
+"detail.countdown" = "СТАРТҚА ДЕЙІН";
+"detail.unit.days" = "күн";
+"detail.unit.hours" = "сағ";
+"detail.unit.minutes" = "мин";
+"detail.unit.seconds" = "сек";
+"detail.timeTBD" = "СТАРТ УАҚЫТЫ НАҚТЫЛАНУДА";
+"detail.launched" = "СТАРТ ӨТТІ";
+"detail.countdownSpoken" = "Стартқа дейін %1$@ күн %2$@ сағ %3$@ мин";
+"detail.weather" = "☀︎ Ауа райы қолайлы болу ықтималдығы — %@%%";
+"detail.row.rocket" = "Зымыран";
+"detail.row.orbit" = "Орбита";
+"detail.row.window" = "Ұшыру терезесі";
+"detail.row.pad" = "Алаң";
+"detail.mission" = "Миссия туралы";
+"detail.missionMore" = "Миссия туралы толығырақ";
+"detail.noMission" = "Миссия сипаттамасы әлі жарияланбаған.";
+"detail.aboutRocket" = "%@ зымыраны туралы";
+"detail.watchLive" = "Тікелей эфирді көру";
+"detail.webcast" = "Трансляция";
+"detail.webcastStarts" = "%@ басталады";
+"detail.watchReplay" = "Жазбаны көру";
+"detail.reminderSet" = "Еске салу: %@";
+"detail.remind" = "Старт туралы еске салу";
+"detail.timeUnknown" = "Нақты уақыты әлі белгісіз";
+"detail.favoriteAdd" = "Таңдаулыларға қосу";
+"detail.favoriteRemove" = "Таңдаулылардан алып тастау";
+"detail.chooseWebcast" = "Трансляцияны таңдаңыз";
+"alert.denied.title" = "Хабарландырулар өшірулі";
+"alert.denied.text" = "iPhone параметрлерінде Liftoff үшін хабарландыруларға рұқсат беріңіз.";
+"alert.late.title" = "Тым кеш";
+"alert.late.text" = "Стартқа дейін таңдалған уақыттан аз уақыт қалды.";
+"alert.failed.title" = "Қате";
+"alert.failed.text" = "Еске салуды жасау мүмкін болмады.";
+
+/* Rocket */
+"rocket.tile.launches" = "Ұшулар";
+"rocket.tile.success" = "Сәтті";
+"rocket.tile.landings" = "Қонулар";
+"rocket.specs" = "Сипаттамалары";
+"rocket.spec.height" = "Биіктігі";
+"rocket.spec.diameter" = "Диаметрі";
+"rocket.spec.mass" = "Ұшыру массасы";
+"rocket.spec.leo" = "Төмен орбитаға жүк";
+"rocket.spec.gto" = "Геоауыспалы орбитаға жүк";
+"rocket.spec.thrust" = "Старттағы тарту күші";
+"rocket.spec.cost" = "Ұшыру құны";
+"rocket.spec.maiden" = "Алғашқы ұшу";
+"rocket.spec.reusable" = "Көп реттік";
+"rocket.orbitNote" = "Төмен орбита — Жерден 2 000 км-ге дейін, онда ХҒС пен Starlink ұшады. Геоауыспалы орбитадан спутник геостационарлық орбитаға (35 786 км) өзі көтеріледі.";
+"rocket.about" = "Зымыран туралы";
+"rocket.noDescription" = "Зымыран сипаттамасы әлі жарияланбаған.";
+"rocket.unknownMaker" = "Өндірушісі белгісіз";
+"rocket.wiki" = "Википедияда ашу";
+"rocket.rate" = "%@%%";
+"rocket.landings" = "%2$@ ішінен %1$@";
+"rocket.cost" = "$%@ млн";
+"unit.m" = "м";
+"unit.t" = "т";
+"unit.kg" = "кг";
+"unit.kN" = "кН";
+
+/* Mission */
+"mission.params" = "Параметрлері";
+"mission.row.customer" = "Тапсырыс беруші";
+"mission.row.program" = "Бағдарлама";
+"mission.goal" = "Миссия мақсаты";
+"mission.noGoal" = "Миссия мақсаты әлі жарияланбаған.";
+"mission.booster" = "Бірінші саты";
+"mission.row.booster" = "Бустер";
+"mission.row.stageFlight" = "Сатының ұшуы";
+"mission.row.reused" = "Қайта қолдану";
+"mission.row.landing" = "Қону";
+"mission.timeline" = "Старт хронологиясы";
+"mission.typeUnknown" = "Көрсетілмеген";
+"booster.flight" = "Ұшу №%@";
+"booster.new" = "Жаңа саты";
+"booster.landing.none" = "Жоспарланбаған";
+"booster.landing.unknownPlace" = "Орны көрсетілмеген";
+"booster.landing.RTLS" = "%@ · жердегі алаңға";
+"booster.landing.ASDS" = "%@ · мұхиттағы баржаға";
+"booster.landing.Ocean" = "%@ · мұхитқа";
+"missionType.Communications" = "Байланыс";
+"missionType.Earth Science" = "Жер туралы ғылым";
+"missionType.Government/Top Secret" = "Мемлекеттік / құпия";
+"missionType.Navigation" = "Навигация";
+"missionType.Resupply" = "Станцияны жабдықтау";
+"missionType.Human Exploration" = "Адам басқаратын ұшу";
+"missionType.Technology" = "Технологиялар";
+"missionType.Test Flight" = "Сынақ ұшуы";
+"missionType.Planetary Science" = "Планеталарды зерттеу";
+"missionType.Astrophysics" = "Астрофизика";
+"missionType.Heliophysics" = "Күнді зерттеу";
+"missionType.Robotic Exploration" = "Автоматты зерттеу";
+"missionType.Dedicated Rideshare" = "Серіктес ұшыру";
+"missionType.Tourism" = "Ғарыштық туризм";
+"orbit.LEO" = "Төмен Жер маңы";
+"orbit.VLEO" = "Өте төмен Жер маңы";
+"orbit.SSO" = "Күнмен синхронды";
+"orbit.PO" = "Полярлық";
+"orbit.MEO" = "Орта Жер маңы";
+"orbit.GTO" = "Геоауыспалы";
+"orbit.GEO" = "Геостационарлық";
+"orbit.HEO" = "Жоғары эллипстік";
+"orbit.TLI" = "Айға қарай траектория";
+"orbit.Sub" = "Суборбиталық";
+"orbit.ES-L1" = "Лагранж нүктесі L1";
+"orbit.ES-L2" = "Лагранж нүктесі L2";
+
+/* Filters */
+"filter.search" = "ІЗДЕУ";
+"filter.searchPlaceholder" = "Зымыран не миссия, мысалы Starlink";
+"filter.agency" = "АГЕНТТІК";
+"filter.status" = "МӘРТЕБЕ";
+"filter.apply" = "Ұшырылымдарды көрсету";
+"filter.allAgencies" = "Барлық агенттіктер";
+"filter.agencyMenu" = "Агенттік";
+"filter.status.all" = "Барлығы";
+"status.go" = "Go";
+"status.tbd" = "TBD";
+"status.tbc" = "TBC";
+"status.success" = "Сәтті";
+"status.failure" = "Апат";
+"status.partial" = "Ішінара";
+"status.hold" = "Үзіліс";
+"status.inFlight" = "Ұшуда";
+"agency.roscosmos" = "Роскосмос";
+"agency.casc" = "CASC (Қытай)";
+"agency.unknown" = "Белгісіз агенттік";
+
+/* Reminder */
+"reminder.title" = "Еске салу";
+"reminder.when" = "ҚАШАН ЕСКЕРТУ";
+"reminder.note" = "ЖАЗБА";
+"reminder.notePlaceholder" = "Жазба, мысалы: достарды шақыру";
+"reminder.launchDate" = "Старт: %@";
+"reminder.off" = "Еске салу өшірулі.";
+"reminder.willDelete" = "Еске салу жойылады.";
+"reminder.preview" = "🔔 Хабарландыру уақыты: %@";
+"reminder.tooLate" = "Бұл уақыт өтіп кетті — стартқа жақынырақ нұсқаны таңдаңыз.";
+"reminder.offset.15" = "15 мин бұрын";
+"reminder.offset.60" = "1 сағат бұрын";
+"reminder.offset.1440" = "1 күн бұрын";
+"reminder.short.15" = "15 мин";
+"reminder.short.60" = "1 сағ";
+"reminder.short.1440" = "1 күн";
+"reminder.notification" = "Старт %1$@ · %2$@";
+
+/* Favorites */
+"favorites.empty.title" = "Сақталған ұшырылымдар жоқ";
+"favorites.empty.text" = "Ұшырылым экранында ☆ басыңыз — ол осы жерде пайда болады.";
+"favorites.emptyPast.text" = "Өтіп кеткен сақталған ұшырылымдар осы жерде көрінеді.";
+"favorites.delete" = "Жою";
+
+/* Settings */
+"settings.language" = "Тіл";
+"settings.theme" = "Тақырып";
+"settings.theme.system" = "Жүйелік";
+"settings.theme.light" = "Ашық";
+"settings.theme.dark" = "Қараңғы";
+"settings.about" = "Қосымша туралы";
+"settings.aboutText" = "Ұшырылымдар туралы деректер — The Space Devs ұсынған Launch Library 2. Миссиялар мен зымырандардың сипаттамасы ағылшынша келеді, қосымша оларды MyMemory арқылы аударады.";
+"settings.version" = "Нұсқа %@";
+
+/* Dates */
+"precision.week" = "%@ аптасы";
+"precision.half1" = "%@ · 1-жартыжылдық";
+"precision.half2" = "%@ · 2-жартыжылдық";
+"precision.year" = "%@ жыл";
+"precision.decade" = "%@ жылдар";
+
+/* Network errors */
+"error.invalidURL" = "Сұрау мекенжайы қате.";
+"error.noConnection" = "Интернетке қосылым жоқ. Желіні тексеріп, қайталап көріңіз.";
+"error.timeout" = "Сервер ұзақ уақыт жауап бермей тұр. Қайталап көріңіз.";
+"error.cancelled" = "Сұрау тоқтатылды.";
+"error.rateLimited" = "API сұрауларының шегі таусылды. Кейінірек қайталаңыз.";
+"error.rateLimitedMinutes" = "API сұрауларының шегі таусылды. %@ минуттан кейін қайталаңыз.";
+"error.server" = "Сервер қатесі (код %@). Кейінірек қайталаңыз.";
+"error.emptyResponse" = "Сервер бос жауап қайтарды.";
+"error.decoding" = "Сервер деректерін оқу мүмкін болмады.";
+"error.unknown" = "Бірдеңе дұрыс болмады. Қайталап көріңіз.";

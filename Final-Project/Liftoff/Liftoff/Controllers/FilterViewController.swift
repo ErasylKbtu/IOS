@@ -26,8 +26,11 @@ final class FilterViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationItem.title = L10n.text("list.filters")
+        navigationItem.leftBarButtonItem?.title = L10n.text("common.cancel")
+        navigationItem.rightBarButtonItem?.title = L10n.text("common.reset")
         searchTextField.delegate = self
-        applyButton.applyFilledStyle(title: "Показать запуски", systemImage: "checkmark")
+        applyButton.applyFilledStyle(title: L10n.text("filter.apply"), systemImage: "checkmark")
         for status in StatusFilter.allCases {
             statusSegmentedControl.setTitle(status.title, forSegmentAt: status.rawValue)
         }
@@ -69,7 +72,7 @@ final class FilterViewController: UIViewController {
 
     /// Выпадающее меню агентств (UIMenu у кнопки, iOS 15).
     private func updateAgencyMenu() {
-        let allAction = UIAction(title: "Все агентства", state: filter.agency == nil ? .on : .off) { [weak self] _ in
+        let allAction = UIAction(title: L10n.text("filter.allAgencies"), state: filter.agency == nil ? .on : .off) { [weak self] _ in
             self?.selectAgency(nil)
         }
         let agencyActions = Agency.allCases.map { agency in
@@ -77,11 +80,11 @@ final class FilterViewController: UIViewController {
                 self?.selectAgency(agency)
             }
         }
-        agencyButton.menu = UIMenu(title: "Агентство", children: [allAction] + agencyActions)
+        agencyButton.menu = UIMenu(title: L10n.text("filter.agencyMenu"), children: [allAction] + agencyActions)
         agencyButton.showsMenuAsPrimaryAction = true
 
         var configuration = UIButton.Configuration.gray()
-        configuration.title = filter.agency?.title ?? "Все агентства"
+        configuration.title = filter.agency?.title ?? L10n.text("filter.allAgencies")
         configuration.image = UIImage(systemName: "chevron.up.chevron.down")
         configuration.imagePlacement = .trailing
         configuration.imagePadding = 6

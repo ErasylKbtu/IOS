@@ -61,13 +61,21 @@ final class MissionViewController: UIViewController {
         customerValueLabel.text = mission.customersText
         programValueLabel.text = mission.programsText
 
-        let description = mission.description ?? ""
-        descriptionLabel.text = description.isEmpty ? "Цель миссии пока не опубликована." : description
-
+        descriptionLabel.setTranslatedText(mission.description, placeholderKey: "mission.noGoal")
         fillBooster(mission.booster)
+        fillTimeline(mission.sortedTimeline)
+    }
 
-        timelineCardView.isHidden = mission.timelineText == nil
-        timelineLabel.text = mission.timelineText
+    /// Названия событий («GO for Prop Load») переводим одним запросом — по строке на событие.
+    private func fillTimeline(_ events: [TimelineEvent]) {
+        timelineCardView.isHidden = events.isEmpty
+        guard !events.isEmpty else { return }
+        timelineLabel.text = TimelineEvent.lines(for: events)
+        let titles = events.map(\.title).joined(separator: "\n")
+        TranslationService.shared.translate(titles) { [weak self] translated in
+            let translatedTitles = translated.components(separatedBy: "\n")
+            self?.timelineLabel.text = TimelineEvent.lines(for: events, titles: translatedTitles)
+        }
     }
 
     /// Карточка первой ступени видна, только если API знает номер бустера.
