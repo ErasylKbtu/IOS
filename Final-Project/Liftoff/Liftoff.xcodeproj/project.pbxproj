@@ -1,0 +1,561 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1B0000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000001 /* AppDelegate.swift */; };
+		1B0000000000000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000002 /* SceneDelegate.swift */; };
+		1B0000000000000000000003 /* Agency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000003 /* Agency.swift */; };
+		1B0000000000000000000004 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000004 /* Countdown.swift */; };
+		1B0000000000000000000005 /* Launch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000005 /* Launch.swift */; };
+		1B0000000000000000000006 /* LaunchFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000006 /* LaunchFilter.swift */; };
+		1B0000000000000000000007 /* LaunchStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000007 /* LaunchStatus.swift */; };
+		1B0000000000000000000008 /* MissionInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000008 /* MissionInfo.swift */; };
+		1B0000000000000000000009 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000009 /* Reminder.swift */; };
+		1B0000000000000000000010 /* RocketInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000010 /* RocketInfo.swift */; };
+		1B0000000000000000000011 /* SavedLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000011 /* SavedLaunch.swift */; };
+		1B0000000000000000000012 /* TimePrecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000012 /* TimePrecision.swift */; };
+		1B0000000000000000000013 /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000013 /* ViewState.swift */; };
+		1B0000000000000000000014 /* LaunchAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000014 /* LaunchAPI.swift */; };
+		1B0000000000000000000015 /* LaunchDTO+Mapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000015 /* LaunchDTO+Mapping.swift */; };
+		1B0000000000000000000016 /* LaunchDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000016 /* LaunchDTO.swift */; };
+		1B0000000000000000000017 /* LaunchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000017 /* LaunchService.swift */; };
+		1B0000000000000000000018 /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000018 /* NetworkClient.swift */; };
+		1B0000000000000000000019 /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000019 /* NetworkError.swift */; };
+		1B0000000000000000000020 /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000020 /* FavoritesStore.swift */; };
+		1B0000000000000000000021 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000021 /* ReminderScheduler.swift */; };
+		1B0000000000000000000022 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000022 /* FavoritesViewController.swift */; };
+		1B0000000000000000000023 /* FilterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000023 /* FilterViewController.swift */; };
+		1B0000000000000000000024 /* LaunchDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000024 /* LaunchDetailViewController.swift */; };
+		1B0000000000000000000025 /* LaunchListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000025 /* LaunchListViewController.swift */; };
+		1B0000000000000000000026 /* MissionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000026 /* MissionViewController.swift */; };
+		1B0000000000000000000027 /* ReminderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000027 /* ReminderViewController.swift */; };
+		1B0000000000000000000028 /* RocketViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000028 /* RocketViewController.swift */; };
+		1B0000000000000000000029 /* LaunchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000029 /* LaunchCell.swift */; };
+		1B0000000000000000000030 /* LaunchCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000030 /* LaunchCell.xib */; };
+		1B0000000000000000000031 /* PaddingLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000031 /* PaddingLabel.swift */; };
+		1B0000000000000000000032 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000032 /* Formatters.swift */; };
+		1B0000000000000000000033 /* UIImageView+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000033 /* UIImageView+Kingfisher.swift */; };
+		1B0000000000000000000034 /* UIView+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000034 /* UIView+Style.swift */; };
+		1B0000000000000000000035 /* UIViewController+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000035 /* UIViewController+Helpers.swift */; };
+		1B0000000000000000000036 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1D0000000000000000000001 /* Main.storyboard */; };
+		1B0000000000000000000037 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1D0000000000000000000002 /* LaunchScreen.storyboard */; };
+		1B0000000000000000000038 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000038 /* Assets.xcassets */; };
+		1B0000000000000000000039 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 3B0000000000000000000001 /* Kingfisher */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1A0000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1A0000000000000000000002 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		1A0000000000000000000003 /* Agency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agency.swift; sourceTree = "<group>"; };
+		1A0000000000000000000004 /* Countdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Countdown.swift; sourceTree = "<group>"; };
+		1A0000000000000000000005 /* Launch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Launch.swift; sourceTree = "<group>"; };
+		1A0000000000000000000006 /* LaunchFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchFilter.swift; sourceTree = "<group>"; };
+		1A0000000000000000000007 /* LaunchStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchStatus.swift; sourceTree = "<group>"; };
+		1A0000000000000000000008 /* MissionInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionInfo.swift; sourceTree = "<group>"; };
+		1A0000000000000000000009 /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
+		1A0000000000000000000010 /* RocketInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RocketInfo.swift; sourceTree = "<group>"; };
+		1A0000000000000000000011 /* SavedLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedLaunch.swift; sourceTree = "<group>"; };
+		1A0000000000000000000012 /* TimePrecision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimePrecision.swift; sourceTree = "<group>"; };
+		1A0000000000000000000013 /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
+		1A0000000000000000000014 /* LaunchAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAPI.swift; sourceTree = "<group>"; };
+		1A0000000000000000000015 /* LaunchDTO+Mapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaunchDTO+Mapping.swift"; sourceTree = "<group>"; };
+		1A0000000000000000000016 /* LaunchDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchDTO.swift; sourceTree = "<group>"; };
+		1A0000000000000000000017 /* LaunchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchService.swift; sourceTree = "<group>"; };
+		1A0000000000000000000018 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
+		1A0000000000000000000019 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
+		1A0000000000000000000020 /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
+		1A0000000000000000000021 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		1A0000000000000000000022 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000023 /* FilterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000024 /* LaunchDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchDetailViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000025 /* LaunchListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchListViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000026 /* MissionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000027 /* ReminderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000028 /* RocketViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RocketViewController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000029 /* LaunchCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchCell.swift; sourceTree = "<group>"; };
+		1A0000000000000000000030 /* LaunchCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LaunchCell.xib; sourceTree = "<group>"; };
+		1A0000000000000000000031 /* PaddingLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaddingLabel.swift; sourceTree = "<group>"; };
+		1A0000000000000000000032 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		1A0000000000000000000033 /* UIImageView+Kingfisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Kingfisher.swift"; sourceTree = "<group>"; };
+		1A0000000000000000000034 /* UIView+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Style.swift"; sourceTree = "<group>"; };
+		1A0000000000000000000035 /* UIViewController+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Helpers.swift"; sourceTree = "<group>"; };
+		1A0000000000000000000036 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		1A0000000000000000000037 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		1A0000000000000000000038 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1A0000000000000000000039 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1A0000000000000000000040 /* Liftoff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Liftoff.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1F0000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000039 /* Kingfisher in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1C0000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				1C0000000000000000000003 /* Liftoff */,
+				1C0000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000040 /* Liftoff.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000003 /* Liftoff */ = {
+			isa = PBXGroup;
+			children = (
+				1C0000000000000000000004 /* App */,
+				1C0000000000000000000005 /* Models */,
+				1C0000000000000000000006 /* Networking */,
+				1C0000000000000000000007 /* Services */,
+				1C0000000000000000000008 /* Controllers */,
+				1C0000000000000000000009 /* Views */,
+				1C0000000000000000000010 /* Extensions */,
+				1D0000000000000000000001 /* Main.storyboard */,
+				1D0000000000000000000002 /* LaunchScreen.storyboard */,
+				1A0000000000000000000038 /* Assets.xcassets */,
+				1A0000000000000000000039 /* Info.plist */,
+			);
+			path = Liftoff;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000001 /* AppDelegate.swift */,
+				1A0000000000000000000002 /* SceneDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000005 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000003 /* Agency.swift */,
+				1A0000000000000000000004 /* Countdown.swift */,
+				1A0000000000000000000005 /* Launch.swift */,
+				1A0000000000000000000006 /* LaunchFilter.swift */,
+				1A0000000000000000000007 /* LaunchStatus.swift */,
+				1A0000000000000000000008 /* MissionInfo.swift */,
+				1A0000000000000000000009 /* Reminder.swift */,
+				1A0000000000000000000010 /* RocketInfo.swift */,
+				1A0000000000000000000011 /* SavedLaunch.swift */,
+				1A0000000000000000000012 /* TimePrecision.swift */,
+				1A0000000000000000000013 /* ViewState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000006 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000014 /* LaunchAPI.swift */,
+				1A0000000000000000000015 /* LaunchDTO+Mapping.swift */,
+				1A0000000000000000000016 /* LaunchDTO.swift */,
+				1A0000000000000000000017 /* LaunchService.swift */,
+				1A0000000000000000000018 /* NetworkClient.swift */,
+				1A0000000000000000000019 /* NetworkError.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000007 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000020 /* FavoritesStore.swift */,
+				1A0000000000000000000021 /* ReminderScheduler.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000008 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000022 /* FavoritesViewController.swift */,
+				1A0000000000000000000023 /* FilterViewController.swift */,
+				1A0000000000000000000024 /* LaunchDetailViewController.swift */,
+				1A0000000000000000000025 /* LaunchListViewController.swift */,
+				1A0000000000000000000026 /* MissionViewController.swift */,
+				1A0000000000000000000027 /* ReminderViewController.swift */,
+				1A0000000000000000000028 /* RocketViewController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000009 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000029 /* LaunchCell.swift */,
+				1A0000000000000000000030 /* LaunchCell.xib */,
+				1A0000000000000000000031 /* PaddingLabel.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1C0000000000000000000010 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000032 /* Formatters.swift */,
+				1A0000000000000000000033 /* UIImageView+Kingfisher.swift */,
+				1A0000000000000000000034 /* UIView+Style.swift */,
+				1A0000000000000000000035 /* UIViewController+Helpers.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1E0000000000000000000001 /* Liftoff */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2A0000000000000000000002 /* Build configuration list for PBXNativeTarget "Liftoff" */;
+			buildPhases = (
+				1F0000000000000000000001 /* Sources */,
+				1F0000000000000000000002 /* Frameworks */,
+				1F0000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Liftoff;
+			packageProductDependencies = (
+				3B0000000000000000000001 /* Kingfisher */,
+			);
+			productName = Liftoff;
+			productReference = 1A0000000000000000000040 /* Liftoff.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2C0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1E0000000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 2A0000000000000000000001 /* Build configuration list for PBXProject "Liftoff" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1C0000000000000000000001;
+			packageReferences = (
+				3A0000000000000000000001 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
+			productRefGroup = 1C0000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1E0000000000000000000001 /* Liftoff */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1F0000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000030 /* LaunchCell.xib in Resources */,
+				1B0000000000000000000036 /* Main.storyboard in Resources */,
+				1B0000000000000000000037 /* LaunchScreen.storyboard in Resources */,
+				1B0000000000000000000038 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1F0000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000001 /* AppDelegate.swift in Sources */,
+				1B0000000000000000000002 /* SceneDelegate.swift in Sources */,
+				1B0000000000000000000003 /* Agency.swift in Sources */,
+				1B0000000000000000000004 /* Countdown.swift in Sources */,
+				1B0000000000000000000005 /* Launch.swift in Sources */,
+				1B0000000000000000000006 /* LaunchFilter.swift in Sources */,
+				1B0000000000000000000007 /* LaunchStatus.swift in Sources */,
+				1B0000000000000000000008 /* MissionInfo.swift in Sources */,
+				1B0000000000000000000009 /* Reminder.swift in Sources */,
+				1B0000000000000000000010 /* RocketInfo.swift in Sources */,
+				1B0000000000000000000011 /* SavedLaunch.swift in Sources */,
+				1B0000000000000000000012 /* TimePrecision.swift in Sources */,
+				1B0000000000000000000013 /* ViewState.swift in Sources */,
+				1B0000000000000000000014 /* LaunchAPI.swift in Sources */,
+				1B0000000000000000000015 /* LaunchDTO+Mapping.swift in Sources */,
+				1B0000000000000000000016 /* LaunchDTO.swift in Sources */,
+				1B0000000000000000000017 /* LaunchService.swift in Sources */,
+				1B0000000000000000000018 /* NetworkClient.swift in Sources */,
+				1B0000000000000000000019 /* NetworkError.swift in Sources */,
+				1B0000000000000000000020 /* FavoritesStore.swift in Sources */,
+				1B0000000000000000000021 /* ReminderScheduler.swift in Sources */,
+				1B0000000000000000000022 /* FavoritesViewController.swift in Sources */,
+				1B0000000000000000000023 /* FilterViewController.swift in Sources */,
+				1B0000000000000000000024 /* LaunchDetailViewController.swift in Sources */,
+				1B0000000000000000000025 /* LaunchListViewController.swift in Sources */,
+				1B0000000000000000000026 /* MissionViewController.swift in Sources */,
+				1B0000000000000000000027 /* ReminderViewController.swift in Sources */,
+				1B0000000000000000000028 /* RocketViewController.swift in Sources */,
+				1B0000000000000000000029 /* LaunchCell.swift in Sources */,
+				1B0000000000000000000031 /* PaddingLabel.swift in Sources */,
+				1B0000000000000000000032 /* Formatters.swift in Sources */,
+				1B0000000000000000000033 /* UIImageView+Kingfisher.swift in Sources */,
+				1B0000000000000000000034 /* UIView+Style.swift in Sources */,
+				1B0000000000000000000035 /* UIViewController+Helpers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		1D0000000000000000000001 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1A0000000000000000000036 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		1D0000000000000000000002 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1A0000000000000000000037 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		2B0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		2B0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2B0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Liftoff/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kz.kbtu.karasyerassyl.liftoff;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2B0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Liftoff/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kz.kbtu.karasyerassyl.liftoff;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2A0000000000000000000001 /* Build configuration list for PBXProject "Liftoff" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B0000000000000000000001 /* Debug */,
+				2B0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2A0000000000000000000002 /* Build configuration list for PBXNativeTarget "Liftoff" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B0000000000000000000003 /* Debug */,
+				2B0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3A0000000000000000000001 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 8.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3B0000000000000000000001 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A0000000000000000000001 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2C0000000000000000000001 /* Project object */;
+}

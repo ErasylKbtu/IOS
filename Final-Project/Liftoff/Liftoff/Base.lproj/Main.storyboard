@@ -1,0 +1,1434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="tbc-01-919">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="scn-493-067">
+            <objects>
+                <tabBarController id="tbc-01-919" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="tbb-13-947">
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="nvc-02-838" kind="relationship" relationship="viewControllers" id="seg-14-866"/>
+                        <segue destination="nvc-03-757" kind="relationship" relationship="viewControllers" id="seg-15-785"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-494-986" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-900" y="300"/>
+        </scene>
+        <scene sceneID="scn-495-905">
+            <objects>
+                <navigationController id="nvc-02-838" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Запуски" image="calendar" catalog="system" id="tab-16-704"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="nvb-17-623">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="vcx-06-514" kind="relationship" relationship="rootViewController" id="seg-18-542"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-496-824" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-300" y="0"/>
+        </scene>
+        <scene sceneID="scn-497-743">
+            <objects>
+                <navigationController id="nvc-03-757" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Избранное" image="star" catalog="system" selectedImage="star.fill" id="tab-19-461"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="nvb-20-380">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="vcx-10-190" kind="relationship" relationship="rootViewController" id="seg-21-299"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-498-662" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-300" y="1000"/>
+        </scene>
+        <scene sceneID="scn-499-581">
+            <objects>
+                <navigationController storyboardIdentifier="FilterNavigationController" id="nvc-04-676" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nvb-22-218">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="vcx-08-352" kind="relationship" relationship="rootViewController" id="seg-23-137"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-500-500" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1500" y="-800"/>
+        </scene>
+        <scene sceneID="scn-501-419">
+            <objects>
+                <navigationController storyboardIdentifier="ReminderNavigationController" id="nvc-05-595" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nvb-24-056">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="vcx-09-271" kind="relationship" relationship="rootViewController" id="seg-25-975"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-502-338" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1500" y="2000"/>
+        </scene>
+        <scene sceneID="scn-503-257">
+            <objects>
+                <viewController id="vcx-06-514" customClass="LaunchListViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-37-003">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="seg-26-894">
+                                <segments><segment title="Предстоящие"/><segment title="Прошедшие"/></segments>
+                                <connections>
+                                    <action selector="feedChanged:" destination="vcx-06-514" eventType="valueChanged" id="act-58-302"/>
+                                </connections>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Загружаем запуски…" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-27-813">
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="112" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-28-732">
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                            </tableView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-31-489">
+                                <subviews>
+                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="act-29-651">
+                                    </activityIndicatorView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Загружаем запуски…" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-30-570">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" hidden="YES" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-36-084">
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wifi.exclamationmark" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-32-408">
+                                        <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="64" id="con-56-464"/>
+                                            <constraint firstAttribute="height" constant="64" id="con-57-383"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Не удалось загрузить" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-33-327">
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Проверьте подключение к интернету и попробуйте ещё раз." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-34-246">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-35-165">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <state key="normal" title="Повторить"/>
+                                        <connections>
+                                            <action selector="retryTapped:" destination="vcx-06-514" eventType="touchUpInside" id="act-59-221"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-38-922"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="seg-26-894" firstAttribute="top" secondItem="gde-38-922" secondAttribute="top" constant="8" id="con-41-679"/>
+                            <constraint firstItem="seg-26-894" firstAttribute="leading" secondItem="gde-38-922" secondAttribute="leading" constant="16" id="con-42-598"/>
+                            <constraint firstItem="gde-38-922" firstAttribute="trailing" secondItem="seg-26-894" secondAttribute="trailing" constant="16" id="con-43-517"/>
+                            <constraint firstItem="lbl-27-813" firstAttribute="top" secondItem="seg-26-894" secondAttribute="bottom" constant="8" id="con-44-436"/>
+                            <constraint firstItem="lbl-27-813" firstAttribute="leading" secondItem="gde-38-922" secondAttribute="leading" constant="16" id="con-45-355"/>
+                            <constraint firstItem="gde-38-922" firstAttribute="trailing" secondItem="lbl-27-813" secondAttribute="trailing" constant="16" id="con-46-274"/>
+                            <constraint firstItem="tbl-28-732" firstAttribute="top" secondItem="lbl-27-813" secondAttribute="bottom" constant="4" id="con-47-193"/>
+                            <constraint firstItem="tbl-28-732" firstAttribute="leading" secondItem="gde-38-922" secondAttribute="leading" id="con-48-112"/>
+                            <constraint firstItem="gde-38-922" firstAttribute="trailing" secondItem="tbl-28-732" secondAttribute="trailing" id="con-49-031"/>
+                            <constraint firstItem="vew-37-003" firstAttribute="bottom" secondItem="tbl-28-732" secondAttribute="bottom" id="con-50-950"/>
+                            <constraint firstItem="stk-31-489" firstAttribute="centerX" secondItem="vew-37-003" secondAttribute="centerX" id="con-51-869"/>
+                            <constraint firstItem="stk-31-489" firstAttribute="centerY" secondItem="tbl-28-732" secondAttribute="centerY" id="con-52-788"/>
+                            <constraint firstItem="stk-36-084" firstAttribute="centerY" secondItem="tbl-28-732" secondAttribute="centerY" id="con-53-707"/>
+                            <constraint firstItem="stk-36-084" firstAttribute="leading" secondItem="gde-38-922" secondAttribute="leading" constant="32" id="con-54-626"/>
+                            <constraint firstItem="gde-38-922" firstAttribute="trailing" secondItem="stk-36-084" secondAttribute="trailing" constant="32" id="con-55-545"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Запуски" largeTitleDisplayMode="always" id="nav-60-140">
+                        <barButtonItem key="rightBarButtonItem" image="line.3.horizontal.decrease.circle" catalog="system" id="bar-39-841"><connections><action selector="filterTapped:" destination="vcx-06-514" id="act-40-760"/></connections></barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="feedSegmentedControl" destination="seg-26-894" id="out-61-059"/>
+                        <outlet property="summaryLabel" destination="lbl-27-813" id="out-62-978"/>
+                        <outlet property="tableView" destination="tbl-28-732" id="out-63-897"/>
+                        <outlet property="loadingView" destination="stk-31-489" id="out-64-816"/>
+                        <outlet property="activityIndicator" destination="act-29-651" id="out-65-735"/>
+                        <outlet property="messageView" destination="stk-36-084" id="out-66-654"/>
+                        <outlet property="messageImageView" destination="img-32-408" id="out-67-573"/>
+                        <outlet property="messageTitleLabel" destination="lbl-33-327" id="out-68-492"/>
+                        <outlet property="messageTextLabel" destination="lbl-34-246" id="out-69-411"/>
+                        <outlet property="retryButton" destination="btn-35-165" id="out-70-330"/>
+                        <outlet property="filterBarButton" destination="bar-39-841" id="out-71-249"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-504-176" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="300" y="0"/>
+        </scene>
+        <scene sceneID="scn-505-095">
+            <objects>
+                <viewController storyboardIdentifier="LaunchDetailViewController" id="vcx-07-433" customClass="LaunchDetailViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-125-875">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="scr-122-118">
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="photo" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-72-168">
+                                        <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="240" id="con-146-174"/>
+                                        </constraints>
+                                    </imageView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stk-121-199">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="stk-79-601">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Falcon 9 · Starlink" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-73-087">
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SpaceX · SLC-40, Канаверал" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-74-006">
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-78-682">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" text="Go" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-75-925">
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" hidden="YES" text="● LIVE" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-76-844">
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <view contentMode="scaleToFill" horizontalHuggingPriority="1" translatesAutoresizingMaskIntoConstraints="NO" id="vew-77-763">
+                                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="1" id="con-129-551"/>
+                                                                </constraints>
+                                                            </view>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-97-143">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-96-224">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ДО СТАРТА" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-80-520">
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-93-467">
+                                                                <subviews>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-83-277">
+                                                                        <subviews>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-81-439">
+                                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="дн" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-82-358">
+                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-86-034">
+                                                                        <subviews>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-84-196">
+                                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ч" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-85-115">
+                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-89-791">
+                                                                        <subviews>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-87-953">
+                                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="мин" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-88-872">
+                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-92-548">
+                                                                        <subviews>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-90-710">
+                                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="сек" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-91-629">
+                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5 декабря 2026, 19:48" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-94-386">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="☀︎ Погода благоприятна на 90%" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-95-305">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-96-224" firstAttribute="top" secondItem="vew-97-143" secondAttribute="top" constant="16" id="con-130-470"/>
+                                                    <constraint firstItem="vew-97-143" firstAttribute="bottom" secondItem="stk-96-224" secondAttribute="bottom" constant="16" id="con-131-389"/>
+                                                    <constraint firstItem="stk-96-224" firstAttribute="leading" secondItem="vew-97-143" secondAttribute="leading" constant="16" id="con-132-308"/>
+                                                    <constraint firstItem="vew-97-143" firstAttribute="trailing" secondItem="stk-96-224" secondAttribute="trailing" constant="16" id="con-133-227"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-111-009">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-110-090">
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-100-900">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Ракета" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-98-062">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-99-981">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-103-657">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Орбита" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-101-819">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-102-738">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-106-414">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Окно старта" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-104-576">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-105-495">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-109-171">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Площадка" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-107-333">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-108-252">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-110-090" firstAttribute="top" secondItem="vew-111-009" secondAttribute="top" constant="16" id="con-134-146"/>
+                                                    <constraint firstItem="vew-111-009" firstAttribute="bottom" secondItem="stk-110-090" secondAttribute="bottom" constant="16" id="con-135-065"/>
+                                                    <constraint firstItem="stk-110-090" firstAttribute="leading" secondItem="vew-111-009" secondAttribute="leading" constant="16" id="con-136-984"/>
+                                                    <constraint firstItem="vew-111-009" firstAttribute="trailing" secondItem="stk-110-090" secondAttribute="trailing" constant="16" id="con-137-903"/>
+                                                </constraints>
+                                            </view>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-118-442">
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-116-604">
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <state key="normal" title="Ракета"/>
+                                                        <connections>
+                                                            <action selector="rocketTapped:" destination="vcx-07-433" eventType="touchUpInside" id="act-155-445"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-117-523">
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <state key="normal" title="Миссия"/>
+                                                        <connections>
+                                                            <action selector="missionTapped:" destination="vcx-07-433" eventType="touchUpInside" id="act-156-364"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-115-685">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-114-766">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="О миссии" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-112-928">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Описание миссии" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-113-847">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-114-766" firstAttribute="top" secondItem="vew-115-685" secondAttribute="top" constant="16" id="con-138-822"/>
+                                                    <constraint firstItem="vew-115-685" firstAttribute="bottom" secondItem="stk-114-766" secondAttribute="bottom" constant="16" id="con-139-741"/>
+                                                    <constraint firstItem="stk-114-766" firstAttribute="leading" secondItem="vew-115-685" secondAttribute="leading" constant="16" id="con-140-660"/>
+                                                    <constraint firstItem="vew-115-685" firstAttribute="trailing" secondItem="stk-114-766" secondAttribute="trailing" constant="16" id="con-141-579"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-119-361">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <state key="normal" title="Смотреть трансляцию"/>
+                                                <connections>
+                                                    <action selector="watchTapped:" destination="vcx-07-433" eventType="touchUpInside" id="act-157-283"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-120-280">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <state key="normal" title="Напомнить о старте"/>
+                                                <connections>
+                                                    <action selector="reminderTapped:" destination="vcx-07-433" eventType="touchUpInside" id="act-158-202"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="gde-123-037"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="gde-124-956"/>
+                                <constraints>
+                                    <constraint firstItem="img-72-168" firstAttribute="top" secondItem="gde-123-037" secondAttribute="top" id="con-142-498"/>
+                                    <constraint firstItem="img-72-168" firstAttribute="leading" secondItem="gde-123-037" secondAttribute="leading" id="con-143-417"/>
+                                    <constraint firstItem="gde-123-037" firstAttribute="trailing" secondItem="img-72-168" secondAttribute="trailing" id="con-144-336"/>
+                                    <constraint firstItem="img-72-168" firstAttribute="width" secondItem="gde-124-956" secondAttribute="width" id="con-145-255"/>
+                                    <constraint firstItem="stk-121-199" firstAttribute="top" secondItem="img-72-168" secondAttribute="bottom" constant="16" id="con-147-093"/>
+                                    <constraint firstItem="stk-121-199" firstAttribute="leading" secondItem="gde-123-037" secondAttribute="leading" constant="16" id="con-148-012"/>
+                                    <constraint firstItem="gde-123-037" firstAttribute="trailing" secondItem="stk-121-199" secondAttribute="trailing" constant="16" id="con-149-931"/>
+                                    <constraint firstItem="gde-123-037" firstAttribute="bottom" secondItem="stk-121-199" secondAttribute="bottom" constant="24" id="con-150-850"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-126-794"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="scr-122-118" firstAttribute="top" secondItem="gde-126-794" secondAttribute="top" id="con-151-769"/>
+                            <constraint firstItem="scr-122-118" firstAttribute="leading" secondItem="vew-125-875" secondAttribute="leading" id="con-152-688"/>
+                            <constraint firstItem="vew-125-875" firstAttribute="trailing" secondItem="scr-122-118" secondAttribute="trailing" id="con-153-607"/>
+                            <constraint firstItem="vew-125-875" firstAttribute="bottom" secondItem="scr-122-118" secondAttribute="bottom" id="con-154-526"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Запуск" largeTitleDisplayMode="never" id="nav-159-121">
+                        <barButtonItem key="rightBarButtonItem" image="star" catalog="system" id="bar-127-713"><connections><action selector="favoriteTapped:" destination="vcx-07-433" id="act-128-632"/></connections></barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="headerImageView" destination="img-72-168" id="out-160-040"/>
+                        <outlet property="titleLabel" destination="lbl-73-087" id="out-161-959"/>
+                        <outlet property="subtitleLabel" destination="lbl-74-006" id="out-162-878"/>
+                        <outlet property="statusLabel" destination="lbl-75-925" id="out-163-797"/>
+                        <outlet property="liveLabel" destination="lbl-76-844" id="out-164-716"/>
+                        <outlet property="countdownCardView" destination="vew-97-143" id="out-165-635"/>
+                        <outlet property="countdownCaptionLabel" destination="lbl-80-520" id="out-166-554"/>
+                        <outlet property="countdownStackView" destination="stk-93-467" id="out-167-473"/>
+                        <outlet property="daysLabel" destination="lbl-81-439" id="out-168-392"/>
+                        <outlet property="hoursLabel" destination="lbl-84-196" id="out-169-311"/>
+                        <outlet property="minutesLabel" destination="lbl-87-953" id="out-170-230"/>
+                        <outlet property="secondsLabel" destination="lbl-90-710" id="out-171-149"/>
+                        <outlet property="countdownInfoLabel" destination="lbl-94-386" id="out-172-068"/>
+                        <outlet property="weatherLabel" destination="lbl-95-305" id="out-173-987"/>
+                        <outlet property="infoCardView" destination="vew-111-009" id="out-174-906"/>
+                        <outlet property="rocketValueLabel" destination="lbl-99-981" id="out-175-825"/>
+                        <outlet property="orbitValueLabel" destination="lbl-102-738" id="out-176-744"/>
+                        <outlet property="windowValueLabel" destination="lbl-105-495" id="out-177-663"/>
+                        <outlet property="padValueLabel" destination="lbl-108-252" id="out-178-582"/>
+                        <outlet property="missionCardView" destination="vew-115-685" id="out-179-501"/>
+                        <outlet property="missionLabel" destination="lbl-113-847" id="out-180-420"/>
+                        <outlet property="rocketButton" destination="btn-116-604" id="out-181-339"/>
+                        <outlet property="missionButton" destination="btn-117-523" id="out-182-258"/>
+                        <outlet property="watchButton" destination="btn-119-361" id="out-183-177"/>
+                        <outlet property="reminderButton" destination="btn-120-280" id="out-184-096"/>
+                        <outlet property="favoriteBarButton" destination="bar-127-713" id="out-185-015"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-506-014" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="0"/>
+        </scene>
+        <scene sceneID="scn-507-933">
+            <objects>
+                <viewController storyboardIdentifier="RocketViewController" id="vcx-11-109" customClass="RocketViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-242-398">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="scr-239-641">
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="photo" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-186-934">
+                                        <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="220" id="con-268-292"/>
+                                        </constraints>
+                                    </imageView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stk-238-722">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stk-189-691">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Falcon 9 Block 5" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-187-853">
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SpaceX" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-188-772">
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-202-638">
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-193-367">
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-192-448">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="—" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-190-610">
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Полётов" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-191-529">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="stk-192-448" firstAttribute="top" secondItem="vew-193-367" secondAttribute="top" constant="12" id="con-244-236"/>
+                                                            <constraint firstItem="vew-193-367" firstAttribute="bottom" secondItem="stk-192-448" secondAttribute="bottom" constant="12" id="con-245-155"/>
+                                                            <constraint firstItem="stk-192-448" firstAttribute="leading" secondItem="vew-193-367" secondAttribute="leading" constant="8" id="con-246-074"/>
+                                                            <constraint firstItem="vew-193-367" firstAttribute="trailing" secondItem="stk-192-448" secondAttribute="trailing" constant="8" id="con-247-993"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-197-043">
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-196-124">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="—" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-194-286">
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Успешных" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-195-205">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="stk-196-124" firstAttribute="top" secondItem="vew-197-043" secondAttribute="top" constant="12" id="con-248-912"/>
+                                                            <constraint firstItem="vew-197-043" firstAttribute="bottom" secondItem="stk-196-124" secondAttribute="bottom" constant="12" id="con-249-831"/>
+                                                            <constraint firstItem="stk-196-124" firstAttribute="leading" secondItem="vew-197-043" secondAttribute="leading" constant="8" id="con-250-750"/>
+                                                            <constraint firstItem="vew-197-043" firstAttribute="trailing" secondItem="stk-196-124" secondAttribute="trailing" constant="8" id="con-251-669"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-201-719">
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="stk-200-800">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="—" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-198-962">
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Посадок" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-199-881">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="stk-200-800" firstAttribute="top" secondItem="vew-201-719" secondAttribute="top" constant="12" id="con-252-588"/>
+                                                            <constraint firstItem="vew-201-719" firstAttribute="bottom" secondItem="stk-200-800" secondAttribute="bottom" constant="12" id="con-253-507"/>
+                                                            <constraint firstItem="stk-200-800" firstAttribute="leading" secondItem="vew-201-719" secondAttribute="leading" constant="8" id="con-254-426"/>
+                                                            <constraint firstItem="vew-201-719" firstAttribute="trailing" secondItem="stk-200-800" secondAttribute="trailing" constant="8" id="con-255-345"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-232-208">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-231-289">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Характеристики" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-230-370">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-205-395">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Высота" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-203-557">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-204-476">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-208-152">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Диаметр" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-206-314">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-207-233">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-211-909">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Стартовая масса" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-209-071">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-210-990">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-214-666">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Груз на НОО" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-212-828">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-213-747">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-217-423">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Груз на ГПО" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-215-585">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-216-504">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-220-180">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Тяга при старте" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-218-342">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-219-261">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-223-937">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Стоимость старта" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-221-099">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-222-018">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-226-694">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Первый полёт" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-224-856">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-225-775">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-229-451">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Многоразовая" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-227-613">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-228-532">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-231-289" firstAttribute="top" secondItem="vew-232-208" secondAttribute="top" constant="16" id="con-256-264"/>
+                                                    <constraint firstItem="vew-232-208" firstAttribute="bottom" secondItem="stk-231-289" secondAttribute="bottom" constant="16" id="con-257-183"/>
+                                                    <constraint firstItem="stk-231-289" firstAttribute="leading" secondItem="vew-232-208" secondAttribute="leading" constant="16" id="con-258-102"/>
+                                                    <constraint firstItem="vew-232-208" firstAttribute="trailing" secondItem="stk-231-289" secondAttribute="trailing" constant="16" id="con-259-021"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-236-884">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-235-965">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="О ракете" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-233-127">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Описание ракеты" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-234-046">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-235-965" firstAttribute="top" secondItem="vew-236-884" secondAttribute="top" constant="16" id="con-260-940"/>
+                                                    <constraint firstItem="vew-236-884" firstAttribute="bottom" secondItem="stk-235-965" secondAttribute="bottom" constant="16" id="con-261-859"/>
+                                                    <constraint firstItem="stk-235-965" firstAttribute="leading" secondItem="vew-236-884" secondAttribute="leading" constant="16" id="con-262-778"/>
+                                                    <constraint firstItem="vew-236-884" firstAttribute="trailing" secondItem="stk-235-965" secondAttribute="trailing" constant="16" id="con-263-697"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-237-803">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <state key="normal" title="Открыть в Википедии"/>
+                                                <connections>
+                                                    <action selector="wikiTapped:" destination="vcx-11-109" eventType="touchUpInside" id="act-277-563"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="gde-240-560"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="gde-241-479"/>
+                                <constraints>
+                                    <constraint firstItem="img-186-934" firstAttribute="top" secondItem="gde-240-560" secondAttribute="top" id="con-264-616"/>
+                                    <constraint firstItem="img-186-934" firstAttribute="leading" secondItem="gde-240-560" secondAttribute="leading" id="con-265-535"/>
+                                    <constraint firstItem="gde-240-560" firstAttribute="trailing" secondItem="img-186-934" secondAttribute="trailing" id="con-266-454"/>
+                                    <constraint firstItem="img-186-934" firstAttribute="width" secondItem="gde-241-479" secondAttribute="width" id="con-267-373"/>
+                                    <constraint firstItem="stk-238-722" firstAttribute="top" secondItem="img-186-934" secondAttribute="bottom" constant="16" id="con-269-211"/>
+                                    <constraint firstItem="stk-238-722" firstAttribute="leading" secondItem="gde-240-560" secondAttribute="leading" constant="16" id="con-270-130"/>
+                                    <constraint firstItem="gde-240-560" firstAttribute="trailing" secondItem="stk-238-722" secondAttribute="trailing" constant="16" id="con-271-049"/>
+                                    <constraint firstItem="gde-240-560" firstAttribute="bottom" secondItem="stk-238-722" secondAttribute="bottom" constant="24" id="con-272-968"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-243-317"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="scr-239-641" firstAttribute="top" secondItem="gde-243-317" secondAttribute="top" id="con-273-887"/>
+                            <constraint firstItem="scr-239-641" firstAttribute="leading" secondItem="vew-242-398" secondAttribute="leading" id="con-274-806"/>
+                            <constraint firstItem="vew-242-398" firstAttribute="trailing" secondItem="scr-239-641" secondAttribute="trailing" id="con-275-725"/>
+                            <constraint firstItem="vew-242-398" firstAttribute="bottom" secondItem="scr-239-641" secondAttribute="bottom" id="con-276-644"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Ракета" largeTitleDisplayMode="never" id="nav-278-482"/>
+                    <connections>
+                        <outlet property="headerImageView" destination="img-186-934" id="out-279-401"/>
+                        <outlet property="nameLabel" destination="lbl-187-853" id="out-280-320"/>
+                        <outlet property="manufacturerLabel" destination="lbl-188-772" id="out-281-239"/>
+                        <outlet property="launchesValueLabel" destination="lbl-190-610" id="out-282-158"/>
+                        <outlet property="successValueLabel" destination="lbl-194-286" id="out-283-077"/>
+                        <outlet property="landingsValueLabel" destination="lbl-198-962" id="out-284-996"/>
+                        <outlet property="descriptionLabel" destination="lbl-234-046" id="out-285-915"/>
+                        <outlet property="wikiButton" destination="btn-237-803" id="out-286-834"/>
+                        <outlet property="lengthValueLabel" destination="lbl-204-476" id="out-287-753"/>
+                        <outlet property="diameterValueLabel" destination="lbl-207-233" id="out-288-672"/>
+                        <outlet property="massValueLabel" destination="lbl-210-990" id="out-289-591"/>
+                        <outlet property="leoValueLabel" destination="lbl-213-747" id="out-290-510"/>
+                        <outlet property="gtoValueLabel" destination="lbl-216-504" id="out-291-429"/>
+                        <outlet property="thrustValueLabel" destination="lbl-219-261" id="out-292-348"/>
+                        <outlet property="costValueLabel" destination="lbl-222-018" id="out-293-267"/>
+                        <outlet property="maidenFlightValueLabel" destination="lbl-225-775" id="out-294-186"/>
+                        <outlet property="reusableValueLabel" destination="lbl-228-532" id="out-295-105"/>
+                        <outletCollection property="cardViews" destination="vew-193-367" collectionClass="NSMutableArray" id="out-296-024"/>
+                        <outletCollection property="cardViews" destination="vew-197-043" collectionClass="NSMutableArray" id="out-297-943"/>
+                        <outletCollection property="cardViews" destination="vew-201-719" collectionClass="NSMutableArray" id="out-298-862"/>
+                        <outletCollection property="cardViews" destination="vew-232-208" collectionClass="NSMutableArray" id="out-299-781"/>
+                        <outletCollection property="cardViews" destination="vew-236-884" collectionClass="NSMutableArray" id="out-300-700"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-508-852" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1500" y="0"/>
+        </scene>
+        <scene sceneID="scn-509-771">
+            <objects>
+                <viewController storyboardIdentifier="MissionViewController" id="vcx-12-028" customClass="MissionViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-345-055">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="scr-342-298">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stk-341-379">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stk-305-295">
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="scope" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-301-619">
+                                                        <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="96" id="con-347-893"/>
+                                                            <constraint firstAttribute="height" constant="96" id="con-348-812"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stk-304-376">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="NROL-53" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-302-538">
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Государственная / секретная" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-303-457">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-317-323">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-316-404">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Параметры" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-315-485">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-308-052">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Орбита" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-306-214">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-307-133">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-311-809">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Заказчик" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-309-971">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-310-890">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-314-566">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Программа" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-312-728">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-313-647">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-316-404" firstAttribute="top" secondItem="vew-317-323" secondAttribute="top" constant="16" id="con-349-731"/>
+                                                    <constraint firstItem="vew-317-323" firstAttribute="bottom" secondItem="stk-316-404" secondAttribute="bottom" constant="16" id="con-350-650"/>
+                                                    <constraint firstItem="stk-316-404" firstAttribute="leading" secondItem="vew-317-323" secondAttribute="leading" constant="16" id="con-351-569"/>
+                                                    <constraint firstItem="vew-317-323" firstAttribute="trailing" secondItem="stk-316-404" secondAttribute="trailing" constant="16" id="con-352-488"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-321-999">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-320-080">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Цель миссии" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-319-161">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Цель миссии" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-318-242">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-320-080" firstAttribute="top" secondItem="vew-321-999" secondAttribute="top" constant="16" id="con-353-407"/>
+                                                    <constraint firstItem="vew-321-999" firstAttribute="bottom" secondItem="stk-320-080" secondAttribute="bottom" constant="16" id="con-354-326"/>
+                                                    <constraint firstItem="stk-320-080" firstAttribute="leading" secondItem="vew-321-999" secondAttribute="leading" constant="16" id="con-355-245"/>
+                                                    <constraint firstItem="vew-321-999" firstAttribute="trailing" secondItem="stk-320-080" secondAttribute="trailing" constant="16" id="con-356-164"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-336-784">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-335-865">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Первая ступень" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-334-946">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-324-756">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Бустер" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-322-918">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-323-837">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-327-513">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Полёт ступени" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-325-675">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-326-594">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-330-270">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Повторно" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-328-432">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-329-351">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-333-027">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Посадка" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-331-189">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="250" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="—" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-332-108">
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-335-865" firstAttribute="top" secondItem="vew-336-784" secondAttribute="top" constant="16" id="con-357-083"/>
+                                                    <constraint firstItem="vew-336-784" firstAttribute="bottom" secondItem="stk-335-865" secondAttribute="bottom" constant="16" id="con-358-002"/>
+                                                    <constraint firstItem="stk-335-865" firstAttribute="leading" secondItem="vew-336-784" secondAttribute="leading" constant="16" id="con-359-921"/>
+                                                    <constraint firstItem="vew-336-784" firstAttribute="trailing" secondItem="stk-335-865" secondAttribute="trailing" constant="16" id="con-360-840"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-340-460">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-339-541">
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Хронология старта" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-338-622">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="T−00:38:00   GO for Prop Load" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-337-703">
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stk-339-541" firstAttribute="top" secondItem="vew-340-460" secondAttribute="top" constant="16" id="con-361-759"/>
+                                                    <constraint firstItem="vew-340-460" firstAttribute="bottom" secondItem="stk-339-541" secondAttribute="bottom" constant="16" id="con-362-678"/>
+                                                    <constraint firstItem="stk-339-541" firstAttribute="leading" secondItem="vew-340-460" secondAttribute="leading" constant="16" id="con-363-597"/>
+                                                    <constraint firstItem="vew-340-460" firstAttribute="trailing" secondItem="stk-339-541" secondAttribute="trailing" constant="16" id="con-364-516"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="gde-343-217"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="gde-344-136"/>
+                                <constraints>
+                                    <constraint firstItem="stk-341-379" firstAttribute="top" secondItem="gde-343-217" secondAttribute="top" constant="16" id="con-365-435"/>
+                                    <constraint firstItem="stk-341-379" firstAttribute="leading" secondItem="gde-343-217" secondAttribute="leading" constant="16" id="con-366-354"/>
+                                    <constraint firstItem="gde-343-217" firstAttribute="trailing" secondItem="stk-341-379" secondAttribute="trailing" constant="16" id="con-367-273"/>
+                                    <constraint firstItem="gde-343-217" firstAttribute="bottom" secondItem="stk-341-379" secondAttribute="bottom" constant="24" id="con-368-192"/>
+                                    <constraint firstItem="stk-341-379" firstAttribute="width" secondItem="gde-344-136" secondAttribute="width" constant="-32" id="con-369-111"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-346-974"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="scr-342-298" firstAttribute="top" secondItem="gde-346-974" secondAttribute="top" id="con-370-030"/>
+                            <constraint firstItem="scr-342-298" firstAttribute="leading" secondItem="vew-345-055" secondAttribute="leading" id="con-371-949"/>
+                            <constraint firstItem="vew-345-055" firstAttribute="trailing" secondItem="scr-342-298" secondAttribute="trailing" id="con-372-868"/>
+                            <constraint firstItem="vew-345-055" firstAttribute="bottom" secondItem="scr-342-298" secondAttribute="bottom" id="con-373-787"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Миссия" largeTitleDisplayMode="never" id="nav-374-706"/>
+                    <connections>
+                        <outlet property="patchImageView" destination="img-301-619" id="out-375-625"/>
+                        <outlet property="nameLabel" destination="lbl-302-538" id="out-376-544"/>
+                        <outlet property="typeLabel" destination="lbl-303-457" id="out-377-463"/>
+                        <outlet property="orbitValueLabel" destination="lbl-307-133" id="out-378-382"/>
+                        <outlet property="customerValueLabel" destination="lbl-310-890" id="out-379-301"/>
+                        <outlet property="programValueLabel" destination="lbl-313-647" id="out-380-220"/>
+                        <outlet property="descriptionLabel" destination="lbl-318-242" id="out-381-139"/>
+                        <outlet property="boosterCardView" destination="vew-336-784" id="out-382-058"/>
+                        <outlet property="boosterSerialValueLabel" destination="lbl-323-837" id="out-383-977"/>
+                        <outlet property="boosterFlightValueLabel" destination="lbl-326-594" id="out-384-896"/>
+                        <outlet property="boosterReusedValueLabel" destination="lbl-329-351" id="out-385-815"/>
+                        <outlet property="boosterLandingValueLabel" destination="lbl-332-108" id="out-386-734"/>
+                        <outlet property="timelineCardView" destination="vew-340-460" id="out-387-653"/>
+                        <outlet property="timelineLabel" destination="lbl-337-703" id="out-388-572"/>
+                        <outletCollection property="cardViews" destination="vew-317-323" collectionClass="NSMutableArray" id="out-389-491"/>
+                        <outletCollection property="cardViews" destination="vew-321-999" collectionClass="NSMutableArray" id="out-390-410"/>
+                        <outletCollection property="cardViews" destination="vew-336-784" collectionClass="NSMutableArray" id="out-391-329"/>
+                        <outletCollection property="cardViews" destination="vew-340-460" collectionClass="NSMutableArray" id="out-392-248"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-510-690" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1500" y="1000"/>
+        </scene>
+        <scene sceneID="scn-511-609">
+            <objects>
+                <viewController id="vcx-08-352" customClass="FilterViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-404-276">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="stk-402-438">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-397-843">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ПОИСК" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-396-924">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ракета или миссия, например Starlink" textAlignment="natural" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="txt-393-167">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="con-410-790"/>
+                                                </constraints>
+                                                <connections>
+                                                    <action selector="searchChanged:" destination="vcx-08-352" eventType="editingChanged" id="act-419-061"/>
+                                                </connections>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-399-681">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="АГЕНТСТВО" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-398-762">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-394-086">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <state key="normal" title="Все агентства"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="con-411-709"/>
+                                                </constraints>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-401-519">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="СТАТУС" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-400-600">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="seg-395-005">
+                                                <segments><segment title="Все"/><segment title="Go"/><segment title="TBD"/><segment title="Успех"/><segment title="Авария"/></segments>
+                                                <connections>
+                                                    <action selector="statusChanged:" destination="vcx-08-352" eventType="valueChanged" id="act-420-980"/>
+                                                </connections>
+                                            </segmentedControl>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-403-357">
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <state key="normal" title="Показать запуски"/>
+                                <connections>
+                                    <action selector="applyTapped:" destination="vcx-08-352" eventType="touchUpInside" id="act-421-899"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-405-195"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="stk-402-438" firstAttribute="top" secondItem="gde-405-195" secondAttribute="top" constant="16" id="con-412-628"/>
+                            <constraint firstItem="stk-402-438" firstAttribute="leading" secondItem="gde-405-195" secondAttribute="leading" constant="16" id="con-413-547"/>
+                            <constraint firstItem="gde-405-195" firstAttribute="trailing" secondItem="stk-402-438" secondAttribute="trailing" constant="16" id="con-414-466"/>
+                            <constraint firstItem="btn-403-357" firstAttribute="leading" secondItem="gde-405-195" secondAttribute="leading" constant="16" id="con-415-385"/>
+                            <constraint firstItem="gde-405-195" firstAttribute="trailing" secondItem="btn-403-357" secondAttribute="trailing" constant="16" id="con-416-304"/>
+                            <constraint firstItem="gde-405-195" firstAttribute="bottom" secondItem="btn-403-357" secondAttribute="bottom" constant="16" id="con-417-223"/>
+                            <constraint firstItem="btn-403-357" firstAttribute="top" relation="greaterThanOrEqual" secondItem="stk-402-438" secondAttribute="bottom" constant="16" id="con-418-142"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Фильтры" largeTitleDisplayMode="never" id="nav-422-818">
+                        <barButtonItem key="leftBarButtonItem" title="Отмена" id="bar-406-114"><connections><action selector="cancelTapped:" destination="vcx-08-352" id="act-407-033"/></connections></barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Сбросить" id="bar-408-952"><connections><action selector="resetTapped:" destination="vcx-08-352" id="act-409-871"/></connections></barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="searchTextField" destination="txt-393-167" id="out-423-737"/>
+                        <outlet property="agencyButton" destination="btn-394-086" id="out-424-656"/>
+                        <outlet property="statusSegmentedControl" destination="seg-395-005" id="out-425-575"/>
+                        <outlet property="applyButton" destination="btn-403-357" id="out-426-494"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-512-528" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2100" y="-800"/>
+        </scene>
+        <scene sceneID="scn-513-447">
+            <objects>
+                <viewController id="vcx-09-271" customClass="ReminderViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-441-279">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="stk-440-360">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stk-429-251">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Falcon 9 · Starlink" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-427-413">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Старт: 5 декабря 2026, 19:48" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-428-332">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vew-433-927">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stk-432-008">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Напомнить о старте" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-430-170">
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="swi-431-089">
+                                                        <connections>
+                                                            <action selector="switchChanged:" destination="vcx-09-271" eventType="valueChanged" id="act-455-145"/>
+                                                        </connections>
+                                                    </switch>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="stk-432-008" firstAttribute="top" secondItem="vew-433-927" secondAttribute="top" constant="12" id="con-447-793"/>
+                                            <constraint firstItem="vew-433-927" firstAttribute="bottom" secondItem="stk-432-008" secondAttribute="bottom" constant="12" id="con-448-712"/>
+                                            <constraint firstItem="stk-432-008" firstAttribute="leading" secondItem="vew-433-927" secondAttribute="leading" constant="16" id="con-449-631"/>
+                                            <constraint firstItem="vew-433-927" firstAttribute="trailing" secondItem="stk-432-008" secondAttribute="trailing" constant="16" id="con-450-550"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stk-438-522">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="КОГДА НАПОМНИТЬ" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-436-684">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="seg-434-846">
+                                                <segments><segment title="За 15 мин"/><segment title="За 1 час"/><segment title="За 1 день"/></segments>
+                                                <connections>
+                                                    <action selector="offsetChanged:" destination="vcx-09-271" eventType="valueChanged" id="act-456-064"/>
+                                                </connections>
+                                            </segmentedControl>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ЗАМЕТКА" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-437-603">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Заметка, например: позвать друзей" textAlignment="natural" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="txt-435-765">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="con-451-469"/>
+                                                </constraints>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🔔 Уведомление придёт 5 декабря 2026, 18:48" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-439-441">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-442-198"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="stk-440-360" firstAttribute="top" secondItem="gde-442-198" secondAttribute="top" constant="16" id="con-452-388"/>
+                            <constraint firstItem="stk-440-360" firstAttribute="leading" secondItem="gde-442-198" secondAttribute="leading" constant="16" id="con-453-307"/>
+                            <constraint firstItem="gde-442-198" firstAttribute="trailing" secondItem="stk-440-360" secondAttribute="trailing" constant="16" id="con-454-226"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Напоминание" largeTitleDisplayMode="never" id="nav-457-983">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="bar-443-117"><connections><action selector="cancelTapped:" destination="vcx-09-271" id="act-444-036"/></connections></barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" systemItem="save" style="done" id="bar-445-955"><connections><action selector="saveTapped:" destination="vcx-09-271" id="act-446-874"/></connections></barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="launchTitleLabel" destination="lbl-427-413" id="out-458-902"/>
+                        <outlet property="launchDateLabel" destination="lbl-428-332" id="out-459-821"/>
+                        <outlet property="reminderSwitch" destination="swi-431-089" id="out-460-740"/>
+                        <outlet property="optionsStackView" destination="stk-438-522" id="out-461-659"/>
+                        <outlet property="offsetSegmentedControl" destination="seg-434-846" id="out-462-578"/>
+                        <outlet property="noteTextField" destination="txt-435-765" id="out-463-497"/>
+                        <outlet property="previewLabel" destination="lbl-439-441" id="out-464-416"/>
+                        <outlet property="saveBarButton" destination="bar-445-955" id="out-465-335"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-514-366" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2100" y="2000"/>
+        </scene>
+        <scene sceneID="scn-515-285">
+            <objects>
+                <viewController id="vcx-10-190" customClass="FavoritesViewController" customModule="Liftoff" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vew-472-768">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="seg-466-254">
+                                <segments><segment title="Предстоящие"/><segment title="Прошедшие"/></segments>
+                                <connections>
+                                    <action selector="segmentChanged:" destination="vcx-10-190" eventType="valueChanged" id="act-486-634"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="112" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-467-173">
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                            </tableView>
+                            <stackView opaque="NO" contentMode="scaleToFill" hidden="YES" axis="vertical" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="stk-471-849">
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="star" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="img-468-092">
+                                        <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="64" id="con-484-796"/>
+                                            <constraint firstAttribute="height" constant="64" id="con-485-715"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Нет сохранённых запусков" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-469-011">
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Нажмите ☆ на экране запуска, чтобы следить за ним здесь." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-470-930">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gde-473-687"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="seg-466-254" firstAttribute="top" secondItem="gde-473-687" secondAttribute="top" constant="8" id="con-474-606"/>
+                            <constraint firstItem="seg-466-254" firstAttribute="leading" secondItem="gde-473-687" secondAttribute="leading" constant="16" id="con-475-525"/>
+                            <constraint firstItem="gde-473-687" firstAttribute="trailing" secondItem="seg-466-254" secondAttribute="trailing" constant="16" id="con-476-444"/>
+                            <constraint firstItem="tbl-467-173" firstAttribute="top" secondItem="seg-466-254" secondAttribute="bottom" constant="8" id="con-477-363"/>
+                            <constraint firstItem="tbl-467-173" firstAttribute="leading" secondItem="gde-473-687" secondAttribute="leading" id="con-478-282"/>
+                            <constraint firstItem="gde-473-687" firstAttribute="trailing" secondItem="tbl-467-173" secondAttribute="trailing" id="con-479-201"/>
+                            <constraint firstItem="vew-472-768" firstAttribute="bottom" secondItem="tbl-467-173" secondAttribute="bottom" id="con-480-120"/>
+                            <constraint firstItem="stk-471-849" firstAttribute="centerY" secondItem="tbl-467-173" secondAttribute="centerY" id="con-481-039"/>
+                            <constraint firstItem="stk-471-849" firstAttribute="leading" secondItem="gde-473-687" secondAttribute="leading" constant="32" id="con-482-958"/>
+                            <constraint firstItem="gde-473-687" firstAttribute="trailing" secondItem="stk-471-849" secondAttribute="trailing" constant="32" id="con-483-877"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Избранное" largeTitleDisplayMode="always" id="nav-487-553"/>
+                    <connections>
+                        <outlet property="segmentedControl" destination="seg-466-254" id="out-488-472"/>
+                        <outlet property="tableView" destination="tbl-467-173" id="out-489-391"/>
+                        <outlet property="emptyView" destination="stk-471-849" id="out-490-310"/>
+                        <outlet property="emptyTitleLabel" destination="lbl-469-011" id="out-491-229"/>
+                        <outlet property="emptyTextLabel" destination="lbl-470-930" id="out-492-148"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frs-516-204" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="300" y="1000"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="calendar" catalog="system" width="128" height="128"/>
+        <image name="line.3.horizontal.decrease.circle" catalog="system" width="128" height="128"/>
+        <image name="photo" catalog="system" width="128" height="128"/>
+        <image name="scope" catalog="system" width="128" height="128"/>
+        <image name="star" catalog="system" width="128" height="128"/>
+        <image name="star.fill" catalog="system" width="128" height="128"/>
+        <image name="wifi.exclamationmark" catalog="system" width="128" height="128"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29803921568627451" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
