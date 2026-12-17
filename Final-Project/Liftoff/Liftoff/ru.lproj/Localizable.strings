@@ -13,8 +13,10 @@
 
 /* Launch list */
 "feed.upcoming" = "Предстоящие";
+"feed.now" = "Сейчас";
 "feed.past" = "Прошедшие";
 "feed.empty.upcoming" = "Нет ближайших запусков";
+"feed.empty.now" = "За последние сутки стартов не было";
 "feed.empty.past" = "Нет прошедших запусков";
 "list.loading" = "Загружаем запуски…";
 "list.error.title" = "Не удалось загрузить";
@@ -28,6 +30,7 @@
 "list.count.few" = "%@ запуска";
 "list.count.many" = "%@ запусков";
 "list.next" = " · ближайший %@";
+"list.lastDay" = " · за последние 24 часа";
 "list.backupServer" = "⚠︎ Лимит API: показаны данные запасного сервера";
 "list.filters" = "Фильтры";
 "list.filtersCount" = "Фильтры (%@)";

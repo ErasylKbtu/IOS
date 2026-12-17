@@ -12,7 +12,9 @@
 
 - **Docs:** https://ll.thespacedevs.com/docs/
 - **Upcoming launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/upcoming/?mode=detailed&hide_recent_previous=true&limit=15&offset=0` (`hide_recent_previous` drops launches that already lifted off in the last 24 hours)
-- **Past launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/previous/?mode=detailed&limit=15&offset=0`
+- **Now** (in flight or lifted off in the last 24 hours): `GET https://ll.thespacedevs.com/2.3.0/launches/?mode=detailed&net__gte=<now − 24 h>&net__lte=<now>&ordering=-net`
+- **Past launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/previous/?mode=detailed&net__lt=<now − 24 h>&limit=15&offset=0`
+- The time in these requests is rounded down to 10 minutes, so the URL stays the same for 10 minutes and the cached response is reused.
 - **Filters** (sent to the server, not applied on the device):
   - `search=` finds a rocket or mission.
   - `lsp__id=` picks the agency: 121 SpaceX, 63 Roscosmos, 44 NASA, 147 Rocket Lab, 88 CASC.
@@ -34,7 +36,7 @@ Launch Library allows **15 requests per hour**. The app deals with this limit in
 
 | # | Screen | What it does |
 |---|---|---|
-| 1 | **Launches** (`LaunchListViewController`) | `UITableView` of upcoming or past launches. Segmented control, pagination, pull-to-refresh, loading/empty/error states with **Retry** |
+| 1 | **Launches** (`LaunchListViewController`) | `UITableView` of launches in three tabs: **Upcoming**, **Now** (in flight or lifted off in the last 24 hours, with "3 hours ago") and **Past**. Segmented control, pagination, pull-to-refresh, loading/empty/error states with **Retry** |
 | 2 | **Launch detail** (`LaunchDetailViewController`, push) | Photo, live countdown `DD HH MM SS`, rocket/orbit/launch window/pad, **About the rocket** button, mission card with a **Mission details** link, **Watch webcast**, ☆ favourite |
 | 2b | **Rocket** (`RocketViewController`, push from detail) | Rocket photo, launches / success rate / landings tiles, height, diameter, mass, payload to low Earth orbit (LEO) and geostationary transfer orbit (GTO), thrust, launch cost, first flight, reusability, description, **Wikipedia** link |
 | 2c | **Mission** (`MissionViewController`, push from detail) | Mission patch, mission type, orbit, customer, programme, full mission goal, first stage (booster serial, which flight it is, reused or new, landing site), launch timeline from T−38 min to orbit |

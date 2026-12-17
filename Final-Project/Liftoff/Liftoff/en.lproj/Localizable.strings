@@ -13,8 +13,10 @@
 
 /* Launch list */
 "feed.upcoming" = "Upcoming";
+"feed.now" = "Now";
 "feed.past" = "Past";
 "feed.empty.upcoming" = "No upcoming launches";
+"feed.empty.now" = "No launches in the last 24 hours";
 "feed.empty.past" = "No past launches";
 "list.loading" = "Loading launches…";
 "list.error.title" = "Couldn't load";
@@ -28,6 +30,7 @@
 "list.count.few" = "%@ launches";
 "list.count.many" = "%@ launches";
 "list.next" = " · next %@";
+"list.lastDay" = " · in the last 24 hours";
 "list.backupServer" = "⚠︎ API limit: showing data from the backup server";
 "list.filters" = "Filters";
 "list.filtersCount" = "Filters (%@)";

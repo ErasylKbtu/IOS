@@ -18,8 +18,9 @@ final class FavoritesViewController: UIViewController {
     /// Удаление свайпом анимируем сами, поэтому своё же уведомление пропускаем.
     private var isDeletingLocally = false
 
-    private var feed: LaunchFeed {
-        LaunchFeed(rawValue: segmentedControl.selectedSegmentIndex) ?? .upcoming
+    /// В избранном два сегмента: 0 — предстоящие, 1 — прошедшие.
+    private var showsUpcoming: Bool {
+        segmentedControl.selectedSegmentIndex == 0
     }
 
     // MARK: - Lifecycle
@@ -60,7 +61,7 @@ final class FavoritesViewController: UIViewController {
     // MARK: - Data
 
     private func reload() {
-        let showUpcoming = feed == .upcoming
+        let showUpcoming = showsUpcoming
         items = store.items(where: { $0.launch.isUpcoming == showUpcoming })
         if !showUpcoming {
             items.reverse()
@@ -73,11 +74,10 @@ final class FavoritesViewController: UIViewController {
         let isEmpty = items.isEmpty
         emptyView.isHidden = !isEmpty
         tableView.isHidden = isEmpty
-        switch feed {
-        case .upcoming:
+        if showsUpcoming {
             emptyTitleLabel.text = L10n.text("favorites.empty.title")
             emptyTextLabel.text = L10n.text("favorites.empty.text")
-        case .past:
+        } else {
             emptyTitleLabel.text = L10n.text("feed.empty.past")
             emptyTextLabel.text = L10n.text("favorites.emptyPast.text")
         }

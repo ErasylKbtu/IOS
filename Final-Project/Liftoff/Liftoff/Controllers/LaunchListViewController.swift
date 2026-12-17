@@ -228,6 +228,8 @@ final class LaunchListViewController: UIViewController {
         if feed == .upcoming, let next = launches.first(where: \.canShowCountdown) {
             let relative = RelativeDateTimeFormatter.launch.localizedString(for: next.net, relativeTo: Date())
             text += L10n.format("list.next", relative)
+        } else if feed == .now {
+            text += L10n.text("list.lastDay")
         }
         if isFromBackupServer {
             text += "\n" + L10n.text("list.backupServer")

@@ -1,29 +1,52 @@
 import Foundation
 
-/// Какую ленту показывать.
+/// Какую ленту показывать. Индекс в `UISegmentedControl` совпадает с raw value.
 enum LaunchFeed: Int, CaseIterable {
     case upcoming = 0
-    case past = 1
+    /// В полёте и стартовавшие за последние сутки.
+    case now = 1
+    case past = 2
+
+    /// Сколько времени после старта запуск остаётся во вкладке «Сейчас».
+    static let recentInterval: TimeInterval = 24 * 60 * 60
+    /// Шаг округления времени в запросе: 10 минут, как и кеш `NetworkClient`.
+    private static let roundingStep: TimeInterval = 10 * 60
+    private static let apiDateFormatter = ISO8601DateFormatter()
 
     /// Путь эндпоинта Launch Library 2.
     var path: String {
         switch self {
         case .upcoming: return "launches/upcoming/"
+        case .now: return "launches/"
         case .past: return "launches/previous/"
         }
     }
 
-    /// Без `hide_recent_previous` API ещё сутки держит в «Предстоящих» запуски, которые уже стартовали.
-    var queryItems: [URLQueryItem] {
+    /// Границы лент считаем от текущего времени, округлённого вниз до 10 минут:
+    /// так адрес запроса 10 минут не меняется и повторный запрос берётся из кеша.
+    func queryItems(at date: Date = Date()) -> [URLQueryItem] {
+        let step = Self.roundingStep
+        let rounded = Date(timeIntervalSince1970: (date.timeIntervalSince1970 / step).rounded(.down) * step)
+        let dayAgo = Self.apiDateFormatter.string(from: rounded.addingTimeInterval(-Self.recentInterval))
         switch self {
-        case .upcoming: return [URLQueryItem(name: "hide_recent_previous", value: "true")]
-        case .past: return []
+        case .upcoming:
+            // Без этого параметра API ещё сутки держит здесь запуски, которые уже стартовали.
+            return [URLQueryItem(name: "hide_recent_previous", value: "true")]
+        case .now:
+            let until = Self.apiDateFormatter.string(from: rounded.addingTimeInterval(step))
+            return [URLQueryItem(name: "net__gte", value: dayAgo),
+                    URLQueryItem(name: "net__lte", value: until),
+                    URLQueryItem(name: "ordering", value: "-net")]
+        case .past:
+            // Последние сутки уже показаны во вкладке «Сейчас».
+            return [URLQueryItem(name: "net__lt", value: dayAgo)]
         }
     }
 
     var emptyTitle: String {
         switch self {
         case .upcoming: return L10n.text("feed.empty.upcoming")
+        case .now: return L10n.text("feed.empty.now")
         case .past: return L10n.text("feed.empty.past")
         }
     }

@@ -46,6 +46,12 @@ struct Launch: Codable, Hashable {
         net > Date()
     }
 
+    /// Стартовал меньше суток назад: такие запуски живут во вкладке «Сейчас».
+    var isRecent: Bool {
+        let elapsed = Date().timeIntervalSince(net)
+        return elapsed >= 0 && elapsed < LaunchFeed.recentInterval
+    }
+
     /// Таймер показываем только если время известно до минуты и старт ещё впереди.
     var canShowCountdown: Bool {
         precision.allowsCountdown && isUpcoming
@@ -67,8 +73,9 @@ struct Launch: Codable, Hashable {
     }
 
     /// Текст времени для карточки: «через 2 ч 14 мин», «≈ 9 дек, 23:25», «Декабрь 2026».
+    /// «через 2 часа» / «3 часа назад» или дата с учётом точности.
     var scheduleText: String {
-        if canShowCountdown {
+        if canShowCountdown || (isRecent && precision.allowsCountdown) {
             return RelativeDateTimeFormatter.launch.localizedString(for: net, relativeTo: Date())
         }
         return precision.describe(net)

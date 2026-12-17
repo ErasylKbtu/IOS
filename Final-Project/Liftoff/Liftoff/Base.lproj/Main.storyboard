@@ -108,9 +108,9 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="seg-32-408">
-                                <segments><segment title="Предстоящие"/><segment title="Прошедшие"/></segments>
+                                <segments><segment title="Предстоящие"/><segment title="Сейчас"/><segment title="Прошедшие"/></segments>
                                 <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="string" keyPath="l10nKeys" value="feed.upcoming,feed.past"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="l10nKeys" value="feed.upcoming,feed.now,feed.past"/>
                                 </userDefinedRuntimeAttributes>
                                 <connections>
                                     <action selector="feedChanged:" destination="vcx-08-352" eventType="valueChanged" id="act-64-816"/>

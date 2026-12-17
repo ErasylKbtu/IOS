@@ -13,8 +13,10 @@
 
 /* Launch list */
 "feed.upcoming" = "Алдағы";
+"feed.now" = "Қазір";
 "feed.past" = "Өткен";
 "feed.empty.upcoming" = "Жақын арада ұшырылым жоқ";
+"feed.empty.now" = "Соңғы тәулікте ұшырылым болған жоқ";
 "feed.empty.past" = "Өткен ұшырылымдар жоқ";
 "list.loading" = "Ұшырылымдар жүктелуде…";
 "list.error.title" = "Жүктеу мүмкін болмады";
@@ -28,6 +30,7 @@
 "list.count.few" = "%@ ұшырылым";
 "list.count.many" = "%@ ұшырылым";
 "list.next" = " · ең жақыны %@";
+"list.lastDay" = " · соңғы 24 сағатта";
 "list.backupServer" = "⚠︎ API шегі: қосалқы сервердің деректері көрсетілген";
 "list.filters" = "Сүзгілер";
 "list.filtersCount" = "Сүзгілер (%@)";
