@@ -10,6 +10,9 @@ enum LaunchStatus: Int, Codable {
     case inFlight = 6
     case partialFailure = 7
     case toBeConfirmed = 8
+    /// Полезная нагрузка отделилась от ракеты. API ставит этот статус вместо «Success»,
+    /// пока миссию окончательно не подтвердили.
+    case payloadDeployed = 9
 
     // MARK: - Presentation
 
@@ -23,6 +26,7 @@ enum LaunchStatus: Int, Codable {
         case .partialFailure: return L10n.text("status.partial")
         case .hold: return L10n.text("status.hold")
         case .inFlight: return L10n.text("status.inFlight")
+        case .payloadDeployed: return L10n.text("status.deployed")
         }
     }
 
@@ -30,7 +34,7 @@ enum LaunchStatus: Int, Codable {
         switch self {
         case .go, .inFlight: return .systemGreen
         case .toBeDetermined, .toBeConfirmed, .hold: return .systemOrange
-        case .success: return .systemBlue
+        case .success, .payloadDeployed: return .systemBlue
         case .failure, .partialFailure: return .systemRed
         }
     }

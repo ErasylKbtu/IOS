@@ -158,6 +158,7 @@
 "status.partial" = "Partial";
 "status.hold" = "Hold";
 "status.inFlight" = "In flight";
+"status.deployed" = "Deployed";
 "agency.roscosmos" = "Roscosmos";
 "agency.casc" = "CASC (China)";
 "agency.unknown" = "Unknown agency";

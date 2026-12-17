@@ -249,9 +249,6 @@
                                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
                                                                 <color key="textColor" systemColor="labelColor"/>
                                                                 <nil key="highlightedColor"/>
-                                                                <userDefinedRuntimeAttributes>
-                                                                    <userDefinedRuntimeAttribute type="string" keyPath="l10nKey" value="status.go"/>
-                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" hidden="YES" text="● LIVE" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" customClass="PaddingLabel" customModule="Liftoff" customModuleProvider="target" id="lbl-82-358">
                                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
@@ -1403,8 +1400,8 @@
                                                     <userDefinedRuntimeAttribute type="string" keyPath="l10nKey" value="filter.status"/>
                                                 </userDefinedRuntimeAttributes>
                                             </label>
-                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="seg-421-899">
-                                                <segments><segment title="Все"/><segment title="Go"/><segment title="TBD"/><segment title="Успех"/><segment title="Авария"/></segments>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" apportionsSegmentWidthsByContent="YES" id="seg-421-899">
+                                                <segments><segment title="Все"/><segment title="Готов"/><segment title="Уточняется"/><segment title="Успех"/><segment title="Авария"/></segments>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="string" keyPath="l10nKeys" value="filter.status.all,status.go,status.tbd,status.success,status.failure"/>
                                                 </userDefinedRuntimeAttributes>

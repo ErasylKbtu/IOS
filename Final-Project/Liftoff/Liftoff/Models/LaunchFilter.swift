@@ -13,6 +13,14 @@ enum LaunchFeed: Int, CaseIterable {
         }
     }
 
+    /// Без `hide_recent_previous` API ещё сутки держит в «Предстоящих» запуски, которые уже стартовали.
+    var queryItems: [URLQueryItem] {
+        switch self {
+        case .upcoming: return [URLQueryItem(name: "hide_recent_previous", value: "true")]
+        case .past: return []
+        }
+    }
+
     var emptyTitle: String {
         switch self {
         case .upcoming: return L10n.text("feed.empty.upcoming")
@@ -45,7 +53,7 @@ enum StatusFilter: Int, CaseIterable {
         case .all: return nil
         case .go: return "\(LaunchStatus.go.rawValue)"
         case .notConfirmed: return "\(LaunchStatus.toBeDetermined.rawValue),\(LaunchStatus.toBeConfirmed.rawValue)"
-        case .success: return "\(LaunchStatus.success.rawValue)"
+        case .success: return "\(LaunchStatus.success.rawValue),\(LaunchStatus.payloadDeployed.rawValue)"
         case .failure: return "\(LaunchStatus.failure.rawValue),\(LaunchStatus.partialFailure.rawValue)"
         }
     }

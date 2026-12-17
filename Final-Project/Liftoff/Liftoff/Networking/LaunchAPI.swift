@@ -27,7 +27,7 @@ enum LaunchAPI {
             URLQueryItem(name: "mode", value: "detailed"),
             URLQueryItem(name: "limit", value: "\(pageSize)"),
             URLQueryItem(name: "offset", value: "\(offset)")
-        ] + filter.queryItems
+        ] + feed.queryItems + filter.queryItems
         return components?.url
     }
 }

@@ -11,12 +11,12 @@
 [Launch Library 2](https://thespacedevs.com/llapi) by The Space Devs. It is free and needs no API key.
 
 - **Docs:** https://ll.thespacedevs.com/docs/
-- **Upcoming launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/upcoming/?mode=detailed&limit=15&offset=0`
+- **Upcoming launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/upcoming/?mode=detailed&hide_recent_previous=true&limit=15&offset=0` (`hide_recent_previous` drops launches that already lifted off in the last 24 hours)
 - **Past launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/previous/?mode=detailed&limit=15&offset=0`
 - **Filters** (sent to the server, not applied on the device):
   - `search=` finds a rocket or mission.
   - `lsp__id=` picks the agency: 121 SpaceX, 63 Roscosmos, 44 NASA, 147 Rocket Lab, 88 CASC.
-  - `status__ids=` picks the status: 1 Go, 2/8 TBD/TBC, 3 Success, 4/7 Failure.
+  - `status__ids=` picks the status: 1 Go, 2/8 TBD/TBC, 3/9 Success (9 = payload deployed), 4/7 Failure.
 
 A second, optional API translates the English texts that come from Launch Library (mission goal, rocket description, launch timeline):
 
