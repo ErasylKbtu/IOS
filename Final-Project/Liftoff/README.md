@@ -12,7 +12,7 @@
 
 - **Docs:** https://ll.thespacedevs.com/docs/
 - **Upcoming launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/upcoming/?mode=detailed&hide_recent_previous=true&limit=15&offset=0` (`hide_recent_previous` drops launches that already lifted off in the last 24 hours)
-- **Now** (in flight or lifted off in the last 24 hours): `GET https://ll.thespacedevs.com/2.3.0/launches/?mode=detailed&net__gte=<now − 24 h>&net__lte=<now>&ordering=-net`
+- **Now** (in flight or lifted off in the last 24 hours): `GET https://ll.thespacedevs.com/2.3.0/launches/?mode=detailed&net__gte=<now − 24 h>&net__lte=<now + 10 min>&ordering=-net&limit=15&offset=0`
 - **Past launches:** `GET https://ll.thespacedevs.com/2.3.0/launches/previous/?mode=detailed&net__lt=<now − 24 h>&limit=15&offset=0`
 - The time in these requests is rounded down to 10 minutes, so the URL stays the same for 10 minutes and the cached response is reused.
 - **Filters** (sent to the server, not applied on the device):
@@ -36,29 +36,25 @@ Launch Library allows **15 requests per hour**. The app deals with this limit in
 
 | # | Screen | What it does |
 |---|---|---|
-| 1 | **Launches** (`LaunchListViewController`) | `UITableView` of launches in three tabs: **Upcoming**, **Now** (in flight or lifted off in the last 24 hours, with "3 hours ago") and **Past**. Segmented control, pagination, pull-to-refresh, loading/empty/error states with **Retry** |
-| 2 | **Launch detail** (`LaunchDetailViewController`, push) | Photo, live countdown `DD HH MM SS`, rocket/orbit/launch window/pad, **About the rocket** button, mission card with a **Mission details** link, **Watch webcast**, ☆ favourite |
+| 1 | **Launches** (`LaunchListViewController`) | `UITableView` of launches in three tabs: **Upcoming**, **Now** (in flight or lifted off in the last 24 hours, with "3 hours ago") and **Past**. Segmented control, pagination, pull-to-refresh, loading/empty/error states with **Try again** |
+| 2 | **Launch detail** (`LaunchDetailViewController`, push) | Photo, status, **● LIVE** badge during a webcast, live countdown `DD HH MM SS`, chance of good weather, rocket/orbit/launch window/pad, **About the rocket** button, mission card with a **Mission details** link, **Webcast** / **Watch LIVE** / **Watch replay**, **Remind me**, ☆ favourite |
 | 2b | **Rocket** (`RocketViewController`, push from detail) | Rocket photo, launches / success rate / landings tiles, height, diameter, mass, payload to low Earth orbit (LEO) and geostationary transfer orbit (GTO), thrust, launch cost, first flight, reusability, description, **Wikipedia** link |
 | 2c | **Mission** (`MissionViewController`, push from detail) | Mission patch, mission type, orbit, customer, programme, full mission goal, first stage (booster serial, which flight it is, reused or new, landing site), launch timeline from T−38 min to orbit |
 | 3 | **Reminder** (`ReminderViewController`, modal) | `UISwitch`, offset (15 min / 1 h / 1 day), note `UITextField`. Sends the result **back to the detail screen through a custom delegate** |
 | 4 | **Filters** (`FilterViewController`, modal) | Search, agency menu, status. Sends the result **back through a closure** `onApply` |
-| 5 | **Favourites** (`FavoritesViewController`, tab) | Saved launches with a 🔔 badge, swipe to delete, stored in `UserDefaults` |
+| 5 | **Favourites** (`FavoritesViewController`, tab) | Saved launches in two tabs (**Upcoming** / **Past**), a 🔔 badge when a reminder is set, swipe to delete, stored in `UserDefaults`, work offline |
 | 6 | **Settings** (`SettingsViewController`, tab) | Interface language (Қазақша / Русский / English) and theme (system / light / dark). Both apply at once, no restart |
 | – | **Webcast** (`SFSafariViewController`, modal) | Opens the YouTube / X / NASA+ link from `vid_urls` inside the app |
 
 ## Screenshots
 
-| Launches | Loading | Error | Detail (countdown) |
+| Upcoming | Now (empty state) | Loading | Detail (countdown) |
 |:---:|:---:|:---:|:---:|
-| ![List](Screenshots/list.png) | ![Loading](Screenshots/loading.png) | ![Error](Screenshots/error.png) | ![Detail](Screenshots/detail.png) |
+| ![Upcoming launches](Screenshots/list.jpg) | ![Now tab, empty state](Screenshots/now.jpg) | ![Loading](Screenshots/loading.jpg) | ![Launch detail with countdown](Screenshots/detail.jpg) |
 
-| Rocket | Mission | Webcast | Reminder (modal) | Filters (modal) | Favourites |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| ![Rocket](Screenshots/rocket.png) | ![Mission](Screenshots/mission.png) | ![Webcast](Screenshots/webcast.png) | ![Reminder](Screenshots/reminder.png) | ![Filters](Screenshots/filters.png) | ![Favourites](Screenshots/favorites.png) |
-
-| Settings | Dark theme | Kazakh | English |
-|:---:|:---:|:---:|:---:|
-| ![Settings](Screenshots/settings.png) | ![Dark](Screenshots/dark.png) | ![Kazakh](Screenshots/kazakh.png) | ![English](Screenshots/english.png) |
+| Rocket | Filters (modal) | Favourites | Settings | Dark theme, English |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Rocket](Screenshots/rocket.jpg) | ![Filters](Screenshots/filters.jpg) | ![Favourites](Screenshots/favorites.jpg) | ![Settings](Screenshots/settings.jpg) | ![Dark theme in English](Screenshots/dark-english.jpg) |
 
 ## Languages and theme
 
